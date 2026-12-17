@@ -1,0 +1,7 @@
+<!doctype html><meta charset="utf-8"><title>Mr.Cubix prototype</title>
+<body style="background:#0a0a0a;color:#33ff66;font-family:monospace">
+<p>> loading prototype…</p>
+<script>
+(async()=>{let s='';for(let i=1;i<=6;i++){const r=await fetch('parts/index.html.part'+String(i).padStart(2,'0'));s+=await r.text();}
+document.open();document.write(s);document.close();})();
+</script>
