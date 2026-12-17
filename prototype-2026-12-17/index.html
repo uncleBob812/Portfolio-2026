@@ -1,7 +1,38 @@
-<!doctype html><meta charset="utf-8"><title>Mr.Cubix prototype</title>
-<body style="background:#0a0a0a;color:#33ff66;font-family:monospace">
-<p>> loading prototype…</p>
+<!doctype html><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Mr.Cubix</title>
+<style>html,body{margin:0;height:100%;background:#000;overflow:hidden}canvas{position:fixed;inset:0}
+#ui{position:fixed;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;color:#33ff66;font-family:ui-monospace,Menlo,monospace;text-shadow:0 0 8px #33ff66}
+#logo{font-size:clamp(28px,7vw,56px);letter-spacing:.1em}
+#bar{width:min(420px,80vw);height:14px;border:1px solid #33ff66;margin:22px 0 10px;padding:2px}
+#fill{height:100%;width:0;background:#33ff66;box-shadow:0 0 12px #33ff66;transition:width .3s}
+#msg{font-size:14px;opacity:.9}.blink{animation:b 1s steps(1) infinite}@keyframes b{50%{opacity:0}}</style>
+<canvas id="c"></canvas>
+<div id="ui"><div id="logo">mr=]Cub(IQ)s</div><div id="bar"><div id="fill"></div></div>
+<div id="msg">&gt; waking the cube <span id="pct">0%</span><span class="blink">█</span></div></div>
 <script>
-(async()=>{let s='';for(let i=1;i<=6;i++){const r=await fetch('parts/index.html.part'+String(i).padStart(2,'0'));s+=await r.text();}
-document.open();document.write(s);document.close();})();
+var c=document.getElementById('c'),x=c.getContext('2d'),W,H,cols,drops;
+function rs(){W=c.width=innerWidth;H=c.height=innerHeight;cols=Math.floor(W/16);drops=[];for(var i=0;i<cols;i++)drops[i]=Math.random()*H/16;}
+rs();addEventListener('resize',rs);
+var glyphs='アイウエオカキクケコサシスセソ0123456789ABCDEF<>/\\|{}[]#$%&*+=';
+setInterval(function(){x.fillStyle='rgba(0,0,0,.08)';x.fillRect(0,0,W,H);x.font='16px monospace';
+for(var i=0;i<cols;i++){var ch=glyphs[Math.floor(Math.random()*glyphs.length)];
+x.fillStyle=Math.random()<.05?'#ccffdd':'#33ff66';x.fillText(ch,i*16,drops[i]*16);
+if(drops[i]*16>H&&Math.random()>.976)drops[i]=0;drops[i]++;}},50);
+(function(){
+var parts=[],done=0,total=6;
+function next(i){
+ if(i>total){var html=parts.join('');
+  try{var blob=new Blob([html],{type:'text/html'});location.replace(URL.createObjectURL(blob)+location.hash);}
+  catch(e){document.open();document.write(html);document.close();}
+  return;}
+ var xhr=new XMLHttpRequest();
+ xhr.open('GET','parts/index.html.part0'+i,true);
+ xhr.onprogress=function(e){var p=Math.round(((i-1)+(e.total?e.loaded/e.total:0))/total*100);
+  document.getElementById('fill').style.width=p+'%';document.getElementById('pct').textContent=p+'%';};
+ xhr.onload=function(){parts[i-1]=xhr.responseText;next(i+1);};
+ xhr.onerror=function(){document.getElementById('msg').textContent='> connection lost, retrying…';setTimeout(function(){next(i);},1500);};
+ xhr.send();
+}
+next(1);
+})();
 </script>
