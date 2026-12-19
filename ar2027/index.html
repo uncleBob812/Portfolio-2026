@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, maximum-scale=1, user-scalable=no">
+<title>2027 · AR</title>
+<style>
+  html, body { margin: 0; height: 100%; background: #0b0820; color: #fff;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; overflow: hidden; }
+  #ar { position: fixed; inset: 0; }
+  #ui { position: fixed; inset: 0; display: flex; flex-direction: column; align-items: center;
+    justify-content: center; gap: 18px; text-align: center; padding: 24px; z-index: 10;
+    background: radial-gradient(ellipse at center, #2a1450 0%, #0b0820 70%); }
+  #ui h1 { margin: 0; font-size: 28px; letter-spacing: .08em; }
+  #ui p { margin: 0; max-width: 320px; opacity: .8; line-height: 1.45; font-size: 15px; }
+  button { font: inherit; font-size: 17px; padding: 14px 34px; border-radius: 999px; border: 0;
+    background: linear-gradient(90deg, #ff3d9a, #8a5cff); color: #fff; cursor: pointer; }
+  button:disabled { opacity: .5; }
+  #hint { position: fixed; left: 0; right: 0; bottom: 28px; text-align: center; z-index: 5;
+    font-size: 14px; opacity: 0; transition: opacity .3s; pointer-events: none; }
+  #hint span { background: rgba(0,0,0,.55); padding: 8px 16px; border-radius: 999px; }
+  #hint.show { opacity: 1; }
+  .err { color: #ff8a8a; }
+</style>
+<script type="importmap">
+{ "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.160.0/examples/jsm/",
+    "mindar-image-three": "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image-three.prod.js"
+} }
+</script>
+</head>
+<body>
+<div id="ar"></div>
+<div id="ui">
+  <h1>2027</h1>
+  <p id="msg">Нажмите «Начать» и наведите камеру на открытку — она оживёт.</p>
+  <button id="start">Начать</button>
+</div>
+<div id="hint"><span>Наведите камеру на изображение</span></div>
+
+<!-- video is preloaded and unlocked by the tap on «Начать» (required on iPhone) -->
+<video id="vid" muted loop playsinline webkit-playsinline
+       preload="auto" crossorigin="anonymous" style="display:none"></video>
+
+<script type="module">
+import * as THREE from "three";
+import "https://cdn.jsdelivr.net/npm/mind-ar@1.2.5/dist/mindar-image.prod.js";  // exposes window.MINDAR.IMAGE.Compiler
+import { MindARThree } from "mindar-image-three";
+
+const TARGET_IMG = "target.jpg";   // what the camera must recognise
+const PREBUILT   = "targets.mind"; // optional: precompiled target (faster start); falls back to compiling in the browser
+
+const $ = (id) => document.getElementById(id);
+const ui = $("ui"), msg = $("msg"), btn = $("start"), hint = $("hint"), video = $("vid");
+
+
+// Assets are stored as base64 text (GitHub MCP cannot upload binary); decode to blob URLs.
+async function b64Blob(url, type) {
+  const t = await (await fetch(url)).text();
+  const bin = Uint8Array.from(atob(t.trim()), c => c.charCodeAt(0));
+  return URL.createObjectURL(new Blob([bin], {type}));
+}
+let targetBlobUrl = null;
+(async () => {
+  try {
+    video.src = await b64Blob("loop.mp4.b64", "video/mp4");
+    video.poster = await b64Blob("poster.jpg.b64", "image/jpeg");
+    targetBlobUrl = await b64Blob("target.jpg.b64", "image/jpeg");
+  } catch(e) { console.error(e); }
+})();
+
+function say(t, isErr) { msg.textContent = t; msg.className = isErr ? "err" : ""; }
+
+async function getTargetSrc() {
+  // 1) precompiled file if it is next to the page
+  try {
+    const r = await fetch(PREBUILT, { method: "HEAD" });
+    if (r.ok) return PREBUILT;
+  } catch (_) {}
+  // 2) cached compilation from a previous visit
+  try {
+    const cached = localStorage.getItem("mind:" + TARGET_IMG);
+    if (cached) {
+      const bin = Uint8Array.from(atob(cached), c => c.charCodeAt(0));
+      return URL.createObjectURL(new Blob([bin]));
+    }
+  } catch (_) {}
+  // 3) compile in the browser (a few seconds, once)
+  const img = new Image();
+  img.crossOrigin = "anonymous";
+  img.src = targetBlobUrl || TARGET_IMG;
+  await img.decode();
+  const compiler = new window.MINDAR.IMAGE.Compiler();
+  await compiler.compileImageTargets([img], (p) => say(`Готовлю распознавание… ${Math.round(p)}%`));
+  const buf = await compiler.exportData();
+  try {
+    let s = ""; const u = new Uint8Array(buf);
+    for (let i = 0; i < u.length; i += 0x8000) s += String.fromCharCode.apply(null, u.subarray(i, i + 0x8000));
+    localStorage.setItem("mind:" + TARGET_IMG, btoa(s));
+  } catch (_) {}
+  return URL.createObjectURL(new Blob([buf]));
+}
+
+btn.addEventListener("click", async () => {
+  btn.disabled = true;
+  while (!targetBlobUrl || !video.src) { say("Загружаю анимацию…"); await new Promise(r=>setTimeout(r,300)); }
+  if (!window.isSecureContext) { say("Нужен адрес https:// — иначе браузер не даст доступ к камере.", true); return; }
+
+  // unlock video playback inside the user gesture
+  try { await video.play(); video.pause(); video.currentTime = 0; } catch (_) {}
+
+  try {
+    say("Загрузка…");
+    const imageTargetSrc = await getTargetSrc();
+
+    const mindar = new MindARThree({
+      container: $("ar"),
+      imageTargetSrc,
+      uiLoading: "no", uiScanning: "no", uiError: "no",
+      filterMinCF: 0.0001, filterBeta: 0.001,   // smooth but responsive
+    });
+    const { renderer, scene, camera } = mindar;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+
+    const tex = new THREE.VideoTexture(video);
+    tex.colorSpace = THREE.SRGBColorSpace;
+    const aspect = (video.videoHeight && video.videoWidth) ? video.videoHeight / video.videoWidth : 960 / 1440;
+    const plane = new THREE.Mesh(
+      new THREE.PlaneGeometry(1, aspect),
+      new THREE.MeshBasicMaterial({ map: tex, transparent: true, opacity: 0 })
+    );
+    const anchor = mindar.addAnchor(0);
+    anchor.group.add(plane);
+
+    let visible = false, fade = 0;
+    anchor.onTargetFound = () => { visible = true; video.play().catch(() => {}); hint.classList.remove("show"); };
+    anchor.onTargetLost  = () => { visible = false; video.pause(); hint.classList.add("show"); };
+
+    say("Включаю камеру…");
+    await mindar.start();
+    ui.style.display = "none";
+    hint.classList.add("show");
+
+    renderer.setAnimationLoop(() => {
+      fade += ((visible ? 1 : 0) - fade) * 0.15;     // soft fade-in over the print
+      plane.material.opacity = fade;
+      renderer.render(scene, camera);
+    });
+  } catch (e) {
+    console.error(e);
+    const name = (e && e.name) || "";
+    if (name === "NotAllowedError") say("Нет доступа к камере. Разрешите его в настройках браузера и обновите страницу.", true);
+    else say("Не удалось запустить AR: " + (e && e.message ? e.message : e), true);
+    btn.disabled = false;
+  }
+});
+</script>
+</body>
+</html>
