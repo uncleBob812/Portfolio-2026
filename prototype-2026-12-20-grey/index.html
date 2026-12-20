@@ -43,27 +43,15 @@
 
       /* ---------- preloader: paper cover while the cube loads ---------- */
       #preloader{position:fixed;inset:0;z-index:200;background:var(--bg);
-        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:22px;
         transition:opacity .3s cubic-bezier(.22,1,.36,1),visibility .3s}
       #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
-      #preloader .pl-cube{position:relative;width:96px;height:96px}
-      #preloader .pl-face{position:absolute;inset:0}
-      #preloader .pl-top{background:#3a3d42;clip-path:polygon(50% 2%,96% 27%,50% 52%,4% 27%);
-        animation:pl-top .7s cubic-bezier(.22,1,.36,1) both}
-      #preloader .pl-left{background:#17181a;clip-path:polygon(4% 27%,50% 52%,50% 98%,4% 73%);
-        animation:pl-left .7s cubic-bezier(.22,1,.36,1) .08s both}
-      #preloader .pl-right{background:#8b8f96;clip-path:polygon(50% 52%,96% 27%,96% 73%,50% 98%);
-        animation:pl-right .7s cubic-bezier(.22,1,.36,1) .16s both}
-      #preloader .pl-eye{position:absolute;width:9px;height:9px;background:#f4f1ea;
-        animation:pl-eye .3s cubic-bezier(.22,1,.36,1) .55s both}
-      #preloader .pl-eye.a{left:22px;top:52px}
-      #preloader .pl-eye.b{left:38px;top:60px}
-      #preloader .pl-mouth{position:absolute;left:24px;top:70px;width:24px;height:7px;
-        background:#f4f1ea;animation:pl-eye .3s cubic-bezier(.22,1,.36,1) .65s both}
-      @keyframes pl-top{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}
-      @keyframes pl-left{from{transform:translate(-30px,18px);opacity:0}to{transform:none;opacity:1}}
-      @keyframes pl-right{from{transform:translate(30px,18px);opacity:0}to{transform:none;opacity:1}}
-      @keyframes pl-eye{from{opacity:0}to{opacity:1}}
+      /* HERO-FX 28 multilingual greeting: fast-cycling hello beside
+         the loading bar; no cube, no face (Vladimir: the assembled
+         isometric cube read as a parallelepiped, face unrecognisable) */
+      #preloader .pl-greet{font-weight:900;letter-spacing:-.03em;line-height:1;
+        font-size:clamp(44px,9vw,84px);min-height:1em;text-align:center}
+      #preloader .pl-greet .dot{color:var(--accent)}
       #preloader .pl-mark{font-family:"JetBrains Mono",monospace;font-weight:700;
         font-size:17px;letter-spacing:-.02em}
       #preloader .pl-track{width:min(240px,60vw);height:3px;background:rgba(23,24,26,.16)}
@@ -73,7 +61,6 @@
         letter-spacing:.18em;color:var(--muted);font-variant-numeric:tabular-nums}
       @media (prefers-reduced-motion:reduce){
         #preloader{transition:none}
-        #preloader .pl-face,#preloader .pl-eye,#preloader .pl-mouth{animation:none}
         #preloader .pl-bar{transition:none}
       }
 
@@ -694,6 +681,21 @@
         .gyro-btn{display:none !important}
         .chip .arr,.cursor,.block-cursor{animation:none}
       }
+      /* HERO-FX 30 hand-drawn annotation: graphite marker underline
+         under "with a face.", draws itself once after the typewriter.
+         Decorative only (aria-hidden), static under reduced motion. */
+      .beat-0 h1{position:relative}
+      .hand-underline{position:absolute;left:0;bottom:-.13em;width:56%;height:.16em;
+        overflow:visible;pointer-events:none}
+      .hand-underline path{fill:none;stroke:var(--ink);stroke-width:3.2;
+        stroke-linecap:round;opacity:.82;
+        stroke-dasharray:100;stroke-dashoffset:100;
+        animation:hand-draw .7s cubic-bezier(.22,1,.36,1) 2.1s forwards}
+      @keyframes hand-draw{to{stroke-dashoffset:0}}
+      @media (max-aspect-ratio:3/4){.hand-underline{width:100%}}
+      @media (prefers-reduced-motion:reduce){
+        .hand-underline path{animation:none;stroke-dashoffset:0}
+      }
     </style>
     <script>
       /* Published via GitHub MCP, which cannot write binary files:
@@ -721,10 +723,7 @@
   </head>
   <body id="top">
     <div id="preloader" role="status" aria-label="Loading">
-      <div class="pl-cube" aria-hidden="true">
-        <span class="pl-face pl-top"></span><span class="pl-face pl-left"></span><span class="pl-face pl-right"></span>
-        <span class="pl-eye a"></span><span class="pl-eye b"></span><span class="pl-mouth"></span>
-      </div>
+      <div class="pl-greet" id="plGreet" aria-hidden="true" dir="auto">Ciao<span class="dot">.</span></div>
       <div class="pl-mark">mr=]Cub(IQ)s</div>
       <div class="pl-track" aria-hidden="true"><span class="pl-bar" id="plBar"></span></div>
       <div class="pl-meta">&gt; SYS.LOADING <span id="plPct">0%</span></div>
@@ -733,7 +732,7 @@
     <script>
       /* Home preloader: paper cover until the cube is live, so the flat
          poster + code watermark never reads as a half-loaded page.
-         Fast and bounded: min ~0.7s for the cube to assemble, hard cap
+         Fast and bounded: min ~0.9s for the greetings to read, hard cap
          2.2s, skipped entirely on case/work/multidisciplinary routes. */
       (function(){
         var pl = document.getElementById("preloader");
@@ -742,9 +741,21 @@
         if (/^#\/(case|work|multidisciplinary)/.test(h)) { pl.remove(); return; }
         var bar = document.getElementById("plBar"), pct = document.getElementById("plPct");
         var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-        var t0 = performance.now(), MIN = reduced ? 0 : 700, MAX = 2200, done = false;
+        var t0 = performance.now(), MIN = reduced ? 0 : 900, MAX = 2200, done = false;
+        /* fast multilingual greetings (library effect 28), ~110ms each;
+           static "Ciao." under reduced motion, aria-hidden decoration */
+        var greet = document.getElementById("plGreet");
+        var words = ["Ciao","Hello","Hola","\u041F\u0440\u0438\u0432\u0435\u0442","\u4F60\u597D","\u0645\u0631\u062D\u0628\u0627","Bonjour","Hallo","Ol\u00E1","\u3053\u3093\u306B\u3061\u306F","\uC548\uB155\uD558\uC138\uC694","Merhaba","\u041F\u0440\u0438\u0432\u0456\u0442"];
+        var gi = 0, greetTimer = null;
+        if (greet && !reduced){
+          greetTimer = setInterval(function(){
+            gi = (gi + 1) % words.length;
+            greet.innerHTML = words[gi] + '<span class="dot">.</span>';
+          }, 110);
+        }
         function finish(){
           if (done) return; done = true;
+          if (greetTimer) clearInterval(greetTimer);
           bar.style.width = "100%"; pct.textContent = "100%";
           setTimeout(function(){
             pl.classList.add("done");
@@ -791,7 +802,7 @@
 
           <div class="beat beat-0" data-beat="0">
             <p class="eyebrow">VLADIMIR NESTEROV — MILAN, IT</p>
-            <h1>Design<br/>with a face<span class="dot">.</span></h1>
+            <h1>Design<br/>with a face<span class="dot">.</span><svg class="hand-underline" viewBox="0 0 100 10" preserveAspectRatio="none" aria-hidden="true" focusable="false"><path pathLength="100" d="M1.5 6.2 C 18 3.4, 34 7.8, 52 5.4 C 70 3.1, 86 6.9, 98.5 4.6"/></svg></h1>
             <p class="lead">Digital Art Director &amp; UX Lead. Banking, fintech and AI products — systems with character, interfaces with a pulse.</p>
             <p class="hero-signal">&gt; UX LEAD · BANKING &amp; FINTECH · WCAG AA · DESIGN SYSTEMS · DESIGNOPS</p>
             <div class="hero-actions">
@@ -1879,6 +1890,27 @@
         var rctx = rain.getContext("2d");
         var GLYPHS = "01<>{}[]/=+*#;:mrCubixIQ\u2591\u2592\u2593\u2588";
         var rainCols = [], rainW = 0, rainH = 0, lastRain = 0;
+        /* HERO-FX 13 interactive grid, adapted to the code watermark:
+           glyphs near the pointer/touch trail darken briefly, then the
+           paper fade swallows them. Trail is short and capped; rain
+           already throttles to ~24 fps and stops off-screen. */
+        var rainTrail = [];
+        var rainTrailMax = 0;
+        window.__rainTrailLen = function(){ return rainTrailMax; };
+        if (!reduced){
+          function rainPointer(e){
+            var r = sticky.getBoundingClientRect();
+            var x = e.clientX - r.left, y = e.clientY - r.top;
+            if (x < 0 || y < 0 || x > r.width || y > r.height) return;
+            var last = rainTrail[rainTrail.length - 1];
+            if (last && Math.abs(last.x - x) < 14 && Math.abs(last.y - y) < 14) return;
+            rainTrail.push({ x: x, y: y, t: performance.now() });
+            if (rainTrail.length > 14) rainTrail.shift();
+            if (rainTrail.length > rainTrailMax) rainTrailMax = rainTrail.length;
+          }
+          window.addEventListener("pointermove", rainPointer, { passive: true });
+          window.addEventListener("pointerdown", rainPointer, { passive: true });
+        }
         function sizeRain(){
           var dpr = Math.min(window.devicePixelRatio || 1, 1.5);
           rainW = sticky.clientWidth; rainH = sticky.clientHeight;
@@ -1916,11 +1948,25 @@
           rctx.fillStyle = "rgba(244,241,234,.16)";  /* fading trail */
           rctx.fillRect(0, 0, rainW, rainH);
           rctx.font = "13px 'JetBrains Mono', monospace";
+          /* prune stale trail points (fade ~0.9s) */
+          while (rainTrail.length && now - rainTrail[0].t > 900) rainTrail.shift();
           for (var i = 0; i < rainCols.length; i++){
             var c = rainCols[i];
             c.y += c.v * dt;
             if (c.y > rainH + 30){ c.y = -20 - Math.random() * 160; c.v = 55 + Math.random() * 105; }
-            rctx.fillStyle = c.accent ? "rgba(23,24,26,.24)" : "rgba(107,112,120,.14)";
+            var glow = 0;
+            for (var j = 0; j < rainTrail.length; j++){
+              var tp = rainTrail[j];
+              var dx = c.x - tp.x, dy = c.y - tp.y;
+              var d2 = dx * dx + dy * dy;
+              if (d2 < 12100){ /* within 110px */
+                var age = 1 - (now - tp.t) / 900;
+                var g = age * (1 - Math.sqrt(d2) / 110);
+                if (g > glow) glow = g;
+              }
+            }
+            var alpha = (c.accent ? .24 : .14) + glow * .55;
+            rctx.fillStyle = "rgba(23,24,26," + alpha.toFixed(3) + ")";
             rctx.fillText(GLYPHS[(Math.random() * GLYPHS.length) | 0], c.x, c.y);
           }
         }
@@ -2181,8 +2227,13 @@
           /* uniform scale only — the cube never squashes or flattens */
           var sc = pose[2] * fit;
           pivot.scale.set(sc, sc, sc);
-          pivot.rotation.y = BASE_Y + pose[3] + sway + parX * 0.10 + gyroX * 0.24;
-          pivot.rotation.x = pose[4] + parY * 0.05 + gyroY * 0.15;
+          /* HERO-FX 16 cursor character: in the hero beat the cube
+             face turns toward the cursor (gaze), then the scroll
+             choreography takes over untouched as gaze fades out. */
+          var gaze = reduced ? 0 : clamp(1 - p / 0.16, 0, 1);
+          pivot.rotation.y = BASE_Y + pose[3] + sway + parX * (0.10 + gaze * 0.14) + gyroX * 0.24;
+          pivot.rotation.x = pose[4] + parY * (0.05 + gaze * 0.07) + gyroY * 0.15;
+          window.__cubeGaze = function(){ return { gaze: +gaze.toFixed(3), parX: +parX.toFixed(3) }; };
           pivot.rotation.z = pose[5] + rollSway - gyroX * 0.055;
         }
 
