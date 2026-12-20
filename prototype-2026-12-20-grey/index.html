@@ -393,7 +393,7 @@
       /* ---------- internal case pages (#/case/wandra, #/case/teamstorm) ---------- */
       a.work-row{text-decoration:none}
       .mini-index a{color:var(--muted);text-decoration:none}      .case-view{display:none;padding:calc(var(--header) + 54px) 6vw 90px;max-width:1320px}
-      body.case-open .stage,body.case-open #work,body.case-open #archive,body.case-open #about,body.case-open footer{display:none}
+      body.case-open .stage,body.case-open #work,body.case-open #multidisciplinary-teaser,body.case-open #about,body.case-open footer{display:none}
       body.case-open .case-view.on{display:block}
       .case-back{
         font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;
@@ -403,6 +403,7 @@
         font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.22em;
         color:var(--accent);margin:26px 0 16px;
       }
+      .case-view h1.page-h1-long{font-size:clamp(30px,8.4vw,104px)}
       .case-view h1{
         margin:0;font-weight:900;letter-spacing:-.03em;line-height:.94;
         font-size:clamp(42px,11vw,128px);text-wrap:balance;outline:none;
@@ -510,6 +511,22 @@
       }
       .case-fig figcaption b{color:var(--accent);font-weight:700;white-space:nowrap}
       .case-fig figcaption strong{color:var(--ink);font-weight:700}
+      /* Behance-style case hero: existing cover screen full-bleed under
+         title/lead/meta, rationale and detailed screens follow */
+      .case-fig.case-hero{margin:52px -6vw 0}
+      .case-fig.case-hero img{aspect-ratio:16/9;object-fit:cover}
+      .case-fig.case-hero.remote img{aspect-ratio:16/10;object-fit:cover}
+      .case-fig.case-hero figcaption{padding-left:6vw;padding-right:6vw;max-width:none}
+      @media(max-width:760px){
+        .case-fig.case-hero{margin:40px -20px 0}
+        .case-fig.case-hero figcaption{padding-left:20px;padding-right:20px}
+      }
+      /* multidisciplinary teaser on home: second plane, grid lives on its page */
+      .multi-teaser-link{display:flex;justify-content:space-between;align-items:baseline;gap:22px;flex-wrap:wrap;
+        border:1px solid var(--line);padding:28px;text-decoration:none;background:rgba(255,255,255,.45)}
+      .multi-teaser-link .mt-cats{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;color:var(--accent);font-weight:700;line-height:1.9}
+      .multi-teaser-link .mt-go{font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.14em;color:var(--ink);font-weight:700}
+      @media(hover:hover) and (pointer:fine){.multi-teaser-link:hover .mt-go{color:var(--accent)}}
       /* visual archive: second plane, compact index after UX work */
       .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;margin-top:44px}
       .arch-item{text-decoration:none;color:var(--ink);display:block}
@@ -671,7 +688,7 @@
         <a href="#top">HOME</a>
         <a href="#work">WORK</a>
         <a href="#about">ABOUT</a>
-        <a href="#archive">ARCHIVE</a>
+        <a href="#/multidisciplinary">MULTIDISCIPLINARY</a>
       </nav>
       <a class="contact-btn" href="#contact">CONTACT</a>
     </header>
@@ -760,7 +777,7 @@
       <section class="block" id="work">
         <div class="sec-tag" aria-hidden="true">SEC.01 / INDEX<br/><span class="sec-tag-sub">GRID 12COL · WCAG AA</span></div>
         <div class="sec-head"><span class="no">01 /</span><h2>Work, indexed.</h2></div>
-        <p class="sec-sub">Seventeen years across crypto, fintech and banks — product design, design systems and AI automation. TeamStorm, Wandra, WowSpace and Grandi Aziende open in full; the rest on request. Visual archive below, second plane.</p>
+        <p class="sec-sub">Seventeen years across crypto, fintech and banks — product design, design systems and AI automation. TeamStorm, Wandra, WowSpace and Grandi Aziende open in full; the rest on request. Multidisciplinary work on its own page, second plane.</p>
 
         <div class="stats">
           <div><b>17<i>+</i></b><span>YEARS IN DESIGN</span></div>
@@ -821,103 +838,15 @@
       </section>
 
 
-      <!-- ===== visual archive: second plane after UX ===== -->
-      <section class="block" id="archive">
-        <div class="sec-tag" aria-hidden="true">SEC.02 / ARCHIVE<br/><span class="sec-tag-sub">VISUAL — SECOND PLANE</span></div>
-        <div class="sec-head"><span class="no">02 /</span><h2>Other work, archived.</h2></div>
-        <p class="sec-sub">Branding, 3D, motion and advertising from earlier years — the visual craft behind the product work above. Existing pieces, honest roles; new visual work lands here too.</p>
-        <div class="arch-grid">
-          <a class="arch-item" href="https://mr-cubix.com/theo-promo.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/theo-promo/theo_sm_icn.jpg" alt="Theo — Web Promo — existing visual from the archive" loading="lazy" /></span>
-            <h3>Theo — Web Promo</h3><span class="arch-meta">MOTION · STORYBOARD</span>
-            <p>Storyboard, style and animation, solo. Agency SonceTech.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/giovani-leoni.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/giovani-leoni/giovani-leoni_icn_sm_bw.jpg" alt="Giovani Leoni — AD Concept — existing visual from the archive" loading="lazy" /></span>
-            <h3>Giovani Leoni — AD Concept</h3><span class="arch-meta">ADVERTISING · 2013</span>
-            <p>Anti-stereotype campaign concept, 24-hour contest, with Alessia Cammarano.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/brembo-concept.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/brembo-concept-icn.jpg" alt="Untitled Brand — Brembo — existing visual from the archive" loading="lazy" /></span>
-            <h3>Untitled Brand — Brembo</h3><span class="arch-meta">3D · ADVERTISING · 2013</span>
-            <p>Technical 3D visualisation from sketch and colour correction. ICS ADV.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/positive-wallpapapers.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/01_positive-wallpapers_bw.jpg" alt="Positive Wallpapers — existing visual from the archive" loading="lazy" /></span>
-            <h3>Positive Wallpapers</h3><span class="arch-meta">3D · EXPERIMENT</span>
-            <p>Render, light and Photoshop experiments on Ovetto Sweet models.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/seletti-concept.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/seletti/seletti_icn_bw.jpg" alt="Seletti — AD Concept — existing visual from the archive" loading="lazy" /></span>
-            <h3>Seletti — AD Concept</h3><span class="arch-meta">3D · ART DIRECTION</span>
-            <p>Two concepts, decor collection modelled in 3D from scratch.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/arval-outdoor.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/single/arva-outdoor-icn.jpg" alt="Arval Usato Certo — Billboard — existing visual from the archive" loading="lazy" /></span>
-            <h3>Arval Usato Certo — Billboard</h3><span class="arch-meta">3D · OUTDOOR</span>
-            <p>3×9 m outdoor, large-format 3D render and prepress. ICS ADV.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/arval-road-script.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/single/arval-roadscript-icn.jpg" alt="Road Script — existing visual from the archive" loading="lazy" /></span>
-            <h3>Road Script</h3><span class="arch-meta">3D · TYPOGRAPHY</span>
-            <p>3D typography built over two days and a weekend.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/book-cover-sking.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/single/bookcover-king-icn.jpg" alt="Dark Tower Cycle — existing visual from the archive" loading="lazy" /></span>
-            <h3>Dark Tower Cycle</h3><span class="arch-meta">EDITORIAL</span>
-            <p>Stephen King covers: typography deforms into each book's icon.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/arval-innovation-lab.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/arv-innlab/arv-innlab_icn_bw.jpg" alt="Arval Innovation Lab — existing visual from the archive" loading="lazy" /></span>
-            <h3>Arval Innovation Lab</h3><span class="arch-meta">MOTION · INFOGRAPHIC</span>
-            <p>Moodboard and storyboard to animation, print infographic redesigned for motion.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/top-games.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/topgames/top_games_icn_bw.jpg" alt="Top Games — TV Ident — existing visual from the archive" loading="lazy" /></span>
-            <h3>Top Games — TV Ident</h3><span class="arch-meta">3D ANIMATION · TV</span>
-            <p>8-bit retro ident against generic TV language. ICS ADV.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/ovetto-sweet.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/sweet/sweet_icn_bw.jpg" alt="Ovetto Sweet — TV Promo — existing visual from the archive" loading="lazy" /></span>
-            <h3>Ovetto Sweet — TV Promo</h3><span class="arch-meta">3D ANIMATION</span>
-            <p>Chocolate-textured 3D eggs, heart explosion, compositing and grade.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/cnr-lab.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/cnrlab/cnr_icn_bw.jpg" alt="CNR Lab — Web/TV Promo — existing visual from the archive" loading="lazy" /></span>
-            <h3>CNR Lab — Web/TV Promo</h3><span class="arch-meta">3D ANIMATION</span>
-            <p>Storyboard, styleframes, 3D logo animation, render and post.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/65plus-logo.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/65plus/65plus_icn_bw.jpg" alt="65 Plus — Logo — existing visual from the archive" loading="lazy" /></span>
-            <h3>65 Plus — Logo</h3><span class="arch-meta">LOGO · 3D</span>
-            <p>Perspective and vector redraw of an existing concept — concept not mine, stated honestly.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/beltrade-logo.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/beltrade/beltradeicn_bw.jpg" alt="Beltrade — Logo — existing visual from the archive" loading="lazy" /></span>
-            <h3>Beltrade — Logo</h3><span class="arch-meta">LOGO</span>
-            <p>Logo proposal for Palazzo Beltrade, Milan. ICS ADV.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/book-cover-euvis.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/euvis/euvis_icn_bw.jpg" alt="Euvis — Book Cover — existing visual from the archive" loading="lazy" /></span>
-            <h3>Euvis — Book Cover</h3><span class="arch-meta">EDITORIAL · ART DIRECTION</span>
-            <p>Restrained graphics for an older readership, cover and layout.</p>
-          </a>
-          <a class="arch-item" href="https://mr-cubix.com/uberbeard-web.html" target="_blank" rel="noopener">
-            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/uber-beard/uberbeard_icn_bw.jpg" alt="Uberbeard — HTML Animation — existing visual from the archive" loading="lazy" /></span>
-            <h3>Uberbeard — HTML Animation</h3><span class="arch-meta">WEB · ANIMATION</span>
-            <p>Responsive cross-device character animation. JWT Digital.</p>
-          </a>
-          <a class="arch-item" href="https://www.behance.net/gallery/162397115/Dancing-Thorns" target="_blank" rel="noopener">
-            <span class="arch-img"><span class="arch-txt">3D · MOTION · 2023<br/>OPEN ON BEHANCE ↗</span></span>
-            <h3>Dancing Thorns</h3><span class="arch-meta">3D · MOTION · 2023</span>
-            <p>VR modelling in Gravity Sketch, Blender shading, After Effects post. Personal work.</p>
-          </a>
-          <a class="arch-item" href="https://www.behance.net/gallery/99917049/HUMANE-CAPITAL-Book-Cover-Design-2018" target="_blank" rel="noopener">
-            <span class="arch-img"><span class="arch-txt">EDITORIAL · 3D · 2018<br/>OPEN ON BEHANCE ↗</span></span>
-            <h3>Humane Capital — Book Cover</h3><span class="arch-meta">EDITORIAL · 3D · 2018</span>
-            <p>Art direction, graphic design and 3D modelling for Vlatka Hlupić's book.</p>
-          </a>
-        </div>
+      <!-- ===== multidisciplinary: teaser only, grid on its own page ===== -->
+      <section class="block" id="multidisciplinary-teaser">
+        <div class="sec-tag" aria-hidden="true">SEC.02 / MULTIDISCIPLINARY<br/><span class="sec-tag-sub">VISUAL — SECOND PLANE</span></div>
+        <div class="sec-head"><span class="no">02 /</span><h2>Multidisciplinary.</h2></div>
+        <p class="sec-sub">Branding, 3D, motion and advertising — the visual craft behind the product work above. It lives on its own page now, so the UX index stays the focus here.</p>
+        <a class="multi-teaser-link" href="#/multidisciplinary">
+          <span class="mt-cats">22 WORKS · BRANDING · 3D · MOTION · ADVERTISING · EDITORIAL</span>
+          <span class="mt-go">OPEN MULTIDISCIPLINARY ↗</span>
+        </a>
       </section>
 
       <!-- ===== about ===== -->
@@ -963,7 +892,7 @@
           <a class="chip chip-primary" href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LINKEDIN ↗</a>
           <a class="chip chip-primary" href="assets/NesterovVolodymyr-CV.pdf" download>CV PDF ↓</a>
           <a class="chip" href="#work">WORK ↓</a>
-          <a class="chip" href="#archive">ARCHIVE ↓</a>
+          <a class="chip" href="#/multidisciplinary">MULTIDISCIPLINARY ↗</a>
           <a class="chip" href="#about">ABOUT ↓</a>
           <a class="chip" href="#top">REPLAY THE LOOP ↑</a>
         </div>
@@ -986,6 +915,10 @@
           <div><dt>DURATION</dt><dd>8 weeks</dd></div>
           <div><dt>TOOLS</dt><dd>Figma · Miro · Adobe</dd></div>
         </dl>
+        <figure class="case-fig case-hero">
+          <picture><source media="(max-width:720px)" data-srcset="assets/cases/teamstorm-01-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/teamstorm-01-desktop.jpg" width="1600" height="900" decoding="async" alt="TeamStorm cover: laptop and phone with the product site on a blue cloud background" /></picture>
+          <figcaption><b>01</b><span><strong>Cover.</strong> The product lives in the cloud — laptop, phone and one promise: managing the work of the entire organisation.</span></figcaption>
+        </figure>
         <div class="case-rationale">
           <h2>&gt; PRODUCT RATIONALE — PROBLEM / PROCESS / OUTCOME</h2>
           <div class="rat-grid">
@@ -1046,10 +979,6 @@
 
 
         <figure class="case-fig">
-          <picture><source media="(max-width:720px)" data-srcset="assets/cases/teamstorm-01-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/teamstorm-01-desktop.jpg" width="1600" height="900" decoding="async" alt="TeamStorm cover: laptop and phone with the product site on a blue cloud background" /></picture>
-          <figcaption><b>01</b><span><strong>Cover.</strong> The product lives in the cloud — laptop, phone and one promise: managing the work of the entire organisation.</span></figcaption>
-        </figure>
-        <figure class="case-fig">
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/teamstorm-02-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/teamstorm-02-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Intro screen: a comprehensive UI/UX case study for a modern work management platform" /></picture>
           <figcaption><b>02</b><span><strong>Intro.</strong> A comprehensive UI/UX case study for a modern work-management platform — structure first, decoration after.</span></figcaption>
         </figure>
@@ -1102,6 +1031,10 @@
           <div><dt>DURATION</dt><dd>1 year</dd></div>
           <div><dt>SCOPE</dt><dd>Visa · eSIM · Community</dd></div>
         </dl>
+        <figure class="case-fig case-hero">
+          <picture><source media="(max-width:720px)" data-srcset="assets/cases/wandra-01-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/wandra-01-desktop.jpg" width="1600" height="900" decoding="async" alt="Wandra boarding pass cover: from visa stress to Wandra, with laptop and phone" /></picture>
+          <figcaption><b>01</b><span><strong>Boarding pass.</strong> From visa stress to Wandra — gate UX/UI, marketing also on board. Say goodbye to your visa stress.</span></figcaption>
+        </figure>
         <div class="case-rationale">
           <h2>&gt; PRODUCT RATIONALE — PROBLEM / PROCESS / OUTCOME</h2>
           <div class="rat-grid">
@@ -1121,10 +1054,6 @@
         </div>
 
 
-        <figure class="case-fig">
-          <picture><source media="(max-width:720px)" data-srcset="assets/cases/wandra-01-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/wandra-01-desktop.jpg" width="1600" height="900" decoding="async" alt="Wandra boarding pass cover: from visa stress to Wandra, with laptop and phone" /></picture>
-          <figcaption><b>01</b><span><strong>Boarding pass.</strong> From visa stress to Wandra — gate UX/UI, marketing also on board. Say goodbye to your visa stress.</span></figcaption>
-        </figure>
         <figure class="case-fig">
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/wandra-02-mobile.jpg" width="1080" height="1350" /><img data-src="assets/cases/wandra-02-desktop.jpg" width="1600" height="900" loading="lazy" decoding="async" alt="Product screen: everything a digital nomad needs in one place, departures board" /></picture>
           <figcaption><b>02</b><span><strong>The product.</strong> Everything a digital nomad needs, in one place — presented as a departures board, not a feature list.</span></figcaption>
@@ -1178,6 +1107,10 @@
           <div><dt>YEAR</dt><dd>2019</dd></div>
           <div><dt>TEAM</dt><dd>PMs Alessio Panari, Valentina Frisotti, Alberto Servetti · Dev Reply</dd></div>
         </dl>
+        <figure class="case-fig remote case-hero">
+          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/4a9361121673041.60ca79204f082.jpg" fetchpriority="high" decoding="async" alt="Cover. One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product." />
+          <figcaption><b>01</b><span><strong>Cover.</strong> One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product.</span></figcaption>
+        </figure>
         <div class="case-rationale">
           <h2>&gt; PRODUCT RATIONALE — REBUILT FROM THE EXISTING SCREENS</h2>
           <div class="rat-grid">
@@ -1196,10 +1129,6 @@
           </div>
           <p class="kpi-note">No audited product metrics are public for this case. KPI ranges are realistic design targets for a pilot, not measured results; user and flow framing follows the shipped screens.</p>
         </div>
-        <figure class="case-fig remote">
-          <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/4a9361121673041.60ca79204f082.jpg" loading="lazy" decoding="async" alt="Cover. One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product." />
-          <figcaption><b>01</b><span><strong>Cover.</strong> One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product.</span></figcaption>
-        </figure>
         <figure class="case-fig remote">
           <img src="https://mir-s3-cdn-cf.behance.net/project_modules/1400_webp/627ea8121673041.60ca7bcaa49be.jpg" loading="lazy" decoding="async" alt="Design system. Colour and typography first: SF Pro on iOS, Roboto on Android, one yellow accent reserved for action and brand." />
           <figcaption><b>02</b><span><strong>Design system.</strong> Colour and typography first: SF Pro on iOS, Roboto on Android, one yellow accent reserved for action and brand.</span></figcaption>
@@ -1252,6 +1181,10 @@
           <div><dt>WHEN</dt><dd>January–March 2016</dd></div>
           <div><dt>CREDITS</dt><dd>Angelo Artuso (web marketing), Matteo Nossa (development)</dd></div>
         </dl>
+        <figure class="case-fig remote case-hero">
+          <img src="https://mr-cubix.com/images/portfolio/fw-ga-case/fw-ga-s1.jpg" fetchpriority="high" decoding="async" alt="Responsive. Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone." />
+          <figcaption><b>01</b><span><strong>Responsive.</strong> Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone.</span></figcaption>
+        </figure>
         <div class="case-rationale">
           <h2>&gt; PRODUCT RATIONALE — REBUILT FROM THE EXISTING SCREENS</h2>
           <div class="rat-grid">
@@ -1270,10 +1203,6 @@
           </div>
           <p class="kpi-note">No audited conversion data is public for this case. KPI ranges are realistic design targets for a pilot, not measured results; user and flow framing follows the site hierarchy.</p>
         </div>
-        <figure class="case-fig remote">
-          <img src="https://mr-cubix.com/images/portfolio/fw-ga-case/fw-ga-s1.jpg" loading="lazy" decoding="async" alt="Responsive. Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone." />
-          <figcaption><b>01</b><span><strong>Responsive.</strong> Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone.</span></figcaption>
-        </figure>
         <figure class="case-fig">
           <picture><source media="(max-width:720px)" data-srcset="assets/cases/grandi-board-02-hierarchy.jpg" width="1200" height="1503" /><img data-src="assets/cases/grandi-board-02-hierarchy.jpg" width="1200" height="1503" loading="lazy" decoding="async" alt="Website hierarchy. Hierarchy before pages: homepage, product, blog and article templates linked as one system." /></picture>
           <figcaption><b>02</b><span><strong>Website hierarchy.</strong> Hierarchy before pages: homepage, product, blog and article templates linked as one system.</span></figcaption>
@@ -1315,6 +1244,131 @@
           <a class="chip" href="#work">← WORK INDEX</a>
           <a class="chip" href="https://www.behance.net/gallery/48963269/Fastweb-Grandi-Aziende-UXUI-Design-2016" target="_blank" rel="noopener">ORIGINAL ON BEHANCE ↗</a>
           <a class="chip" href="mailto:mr.cubixxx@gmail.com">MR.CUBIXXX@GMAIL.COM ↗</a>
+        </div>
+      </section>
+
+      <!-- ===== multidisciplinary page: non-UX work, second plane ===== -->
+      <section class="case-view" id="page-multidisciplinary" aria-label="Multidisciplinary work">
+        <a class="case-back" href="#work">← BACK TO WORK INDEX</a>
+        <p class="case-eyebrow">&gt; MULTIDISCIPLINARY — BRANDING · 3D · MOTION · ADVERTISING</p>
+        <h1 class="page-h1-long" tabindex="-1" data-type="Multidisciplinary."><span class="case-type" aria-hidden="true">Multidisciplinary.</span><span class="visually-hidden">Multidisciplinary.</span></h1>
+        <p class="case-lead">The visual side of seventeen years: branding, 3D, motion and advertising from earlier years, with honest roles on every piece. Product and UX work stays on the home index — this page is the craft behind it, and new visual work lands here.</p>
+        <div class="arch-grid">
+          <a class="arch-item" href="https://mr-cubix.com/theo-promo.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/theo-promo/theo_sm_icn.jpg" alt="Theo — Web Promo" loading="lazy" /></span>
+            <h3>Theo — Web Promo</h3><span class="arch-meta">MOTION · STORYBOARD</span>
+            <p>Storyboard, style and animation, solo. Agency SonceTech.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/giovani-leoni.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/giovani-leoni/giovani-leoni_icn_sm_bw.jpg" alt="Giovani Leoni — AD Concept" loading="lazy" /></span>
+            <h3>Giovani Leoni — AD Concept</h3><span class="arch-meta">ADVERTISING · 2013</span>
+            <p>Anti-stereotype campaign concept, 24-hour contest, with Alessia Cammarano.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/brembo-concept.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/brembo-concept-icn.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></span>
+            <h3>Untitled Brand — Brembo</h3><span class="arch-meta">3D · ADVERTISING · 2013</span>
+            <p>Technical 3D visualisation from sketch and colour correction. ICS ADV.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/positive-wallpapapers.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/01_positive-wallpapers_bw.jpg" alt="Positive Wallpapers" loading="lazy" /></span>
+            <h3>Positive Wallpapers</h3><span class="arch-meta">3D · EXPERIMENT</span>
+            <p>Render, light and Photoshop experiments on Ovetto Sweet models.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/seletti-concept.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/seletti/seletti_icn_bw.jpg" alt="Seletti — AD Concept" loading="lazy" /></span>
+            <h3>Seletti — AD Concept</h3><span class="arch-meta">3D · ART DIRECTION</span>
+            <p>Two concepts, decor collection modelled in 3D from scratch.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/arval-outdoor.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/single/arva-outdoor-icn.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></span>
+            <h3>Arval Usato Certo — Billboard</h3><span class="arch-meta">3D · OUTDOOR</span>
+            <p>3×9 m outdoor, large-format 3D render and prepress. ICS ADV.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/arval-road-script.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/single/arval-roadscript-icn.jpg" alt="Road Script" loading="lazy" /></span>
+            <h3>Road Script</h3><span class="arch-meta">3D · TYPOGRAPHY</span>
+            <p>3D typography built over two days and a weekend.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/book-cover-sking.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/single/bookcover-king-icn.jpg" alt="Dark Tower Cycle" loading="lazy" /></span>
+            <h3>Dark Tower Cycle</h3><span class="arch-meta">EDITORIAL</span>
+            <p>Stephen King covers: typography deforms into each book's icon.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/arval-innovation-lab.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/arv-innlab/arv-innlab_icn_bw.jpg" alt="Arval Innovation Lab" loading="lazy" /></span>
+            <h3>Arval Innovation Lab</h3><span class="arch-meta">MOTION · INFOGRAPHIC</span>
+            <p>Moodboard and storyboard to animation, print infographic redesigned for motion.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/top-games.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/topgames/top_games_icn_bw.jpg" alt="Top Games — TV Ident" loading="lazy" /></span>
+            <h3>Top Games — TV Ident</h3><span class="arch-meta">3D ANIMATION · TV</span>
+            <p>8-bit retro ident against generic TV language. ICS ADV.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/ovetto-sweet.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/sweet/sweet_icn_bw.jpg" alt="Ovetto Sweet — TV Promo" loading="lazy" /></span>
+            <h3>Ovetto Sweet — TV Promo</h3><span class="arch-meta">3D ANIMATION</span>
+            <p>Chocolate-textured 3D eggs, heart explosion, compositing and grade.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/cnr-lab.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/cnrlab/cnr_icn_bw.jpg" alt="CNR Lab — Web/TV Promo" loading="lazy" /></span>
+            <h3>CNR Lab — Web/TV Promo</h3><span class="arch-meta">3D ANIMATION</span>
+            <p>Storyboard, styleframes, 3D logo animation, render and post.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/65plus-logo.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/65plus/65plus_icn_bw.jpg" alt="65 Plus — Logo" loading="lazy" /></span>
+            <h3>65 Plus — Logo</h3><span class="arch-meta">LOGO · 3D</span>
+            <p>Perspective and vector redraw of an existing concept — concept not mine, stated honestly.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/beltrade-logo.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/beltrade/beltradeicn_bw.jpg" alt="Beltrade — Logo" loading="lazy" /></span>
+            <h3>Beltrade — Logo</h3><span class="arch-meta">LOGO</span>
+            <p>Logo proposal for Palazzo Beltrade, Milan. ICS ADV.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/book-cover-euvis.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/euvis/euvis_icn_bw.jpg" alt="Euvis — Book Cover" loading="lazy" /></span>
+            <h3>Euvis — Book Cover</h3><span class="arch-meta">EDITORIAL · ART DIRECTION</span>
+            <p>Restrained graphics for an older readership, cover and layout.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/uberbeard-web.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/uber-beard/uberbeard_icn_bw.jpg" alt="Uberbeard — HTML Animation" loading="lazy" /></span>
+            <h3>Uberbeard — HTML Animation</h3><span class="arch-meta">WEB · ANIMATION</span>
+            <p>Responsive cross-device character animation. JWT Digital.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/zenith-web.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/zenith/zenith-web.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></span>
+            <h3>Zenith — Website &amp; Social</h3><span class="arch-meta">WEB · GRAPHIC DESIGN</span>
+            <p>Site built from concept to HTML: clean graphics for simple navigation and access, mobile version and social page in one look &amp; feel. ICS ADV.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/rentamamma-web.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/rentamamma/rentamamma_slide1.jpg" alt="RentaMamma — Website" loading="lazy" /></span>
+            <h3>RentaMamma — Website</h3><span class="arch-meta">WEB DESIGN</span>
+            <p>Web designer role: print-brochure artwork reworked into a functional website and a new usage experience.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/heart-logo.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/heart/heart_logo.jpg" alt="Heart — Identity" loading="lazy" /></span>
+            <h3>Heart — Identity</h3><span class="arch-meta">IDENTITY · D&amp;AD CONTEST</span>
+            <p>Identity for an art gallery touring hospitals: exhibition space, infographics and interior signage. School project, tutor Franco Achili.</p>
+          </a>
+          <a class="arch-item" href="https://mr-cubix.com/energin-logo.html" target="_blank" rel="noopener">
+            <span class="arch-img"><img src="https://mr-cubix.com/images/portfolio/energin/energin-logo.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></span>
+            <h3>Energin — Identity &amp; Packaging</h3><span class="arch-meta">NAMING · IDENTITY · PACKAGING</span>
+            <p>Brand identity and product design for a new-generation energy drink: less aggressive, ergonomic, futuristic.</p>
+          </a>
+          <a class="arch-item" href="https://www.behance.net/gallery/162397115/Dancing-Thorns" target="_blank" rel="noopener">
+            <span class="arch-img"><span class="arch-txt">3D · MOTION · 2023<br/>OPEN ON BEHANCE ↗</span></span>
+            <h3>Dancing Thorns</h3><span class="arch-meta">3D · MOTION · 2023</span>
+            <p>VR modelling in Gravity Sketch, Blender shading, After Effects post. Personal work.</p>
+          </a>
+          <a class="arch-item" href="https://www.behance.net/gallery/99917049/HUMANE-CAPITAL-Book-Cover-Design-2018" target="_blank" rel="noopener">
+            <span class="arch-img"><span class="arch-txt">EDITORIAL · 3D · 2018<br/>OPEN ON BEHANCE ↗</span></span>
+            <h3>Humane Capital — Book Cover</h3><span class="arch-meta">EDITORIAL · 3D · 2018</span>
+            <p>Art direction, graphic design and 3D modelling for Vlatka Hlupić's book.</p>
+          </a>
+        </div>
+        <div class="case-foot-links">
+          <a class="chip" href="#work">← WORK INDEX</a>
+          <a class="chip" href="mailto:mr.cubixxx@gmail.com?subject=Project%20for%20Mr.Cubix">START A PROJECT ↗</a>
+          <a class="chip" href="#top">REPLAY THE LOOP ↑</a>
         </div>
       </section>
     </main>
@@ -1796,7 +1850,7 @@
             return makeTyper(b, ".eyebrow, h1, h2, p.lead, .mini-index div", ".hero-actions");
           });
           var workSec = document.getElementById("work");
-          var archSec = document.getElementById("archive");
+          var archSec = document.getElementById("multidisciplinary-teaser");
           var aboutSec = document.getElementById("about");
           var footSec = document.getElementById("contact");
           if (workSec) sectionTypers.push(makeTyper(workSec, ".sec-head h2, .sec-sub"));
@@ -1967,13 +2021,15 @@
           teamstorm: document.getElementById("case-teamstorm"),
           wandra: document.getElementById("case-wandra"),
           wowspace: document.getElementById("case-wowspace"),
-          "grandi-aziende": document.getElementById("case-grandi-aziende")
+          "grandi-aziende": document.getElementById("case-grandi-aziende"),
+          multidisciplinary: document.getElementById("page-multidisciplinary")
         };
         var titles = {
           teamstorm: "TeamStorm — case · Mr Cubix",
           wandra: "Wandra — case · Mr Cubix",
           wowspace: "WowSpace — case · Mr Cubix",
-          "grandi-aziende": "Grandi Aziende — case · Mr Cubix"
+          "grandi-aziende": "Grandi Aziende — case · Mr Cubix",
+          multidisciplinary: "Multidisciplinary · Mr Cubix"
         };
         if (!cases.teamstorm || !cases.wandra) return;
         document.body.classList.add("js-anim");
@@ -2025,10 +2081,11 @@
         }
 
         function route(){
-          var m = window.location.hash.match(/^#\/case\/(teamstorm|wandra|wowspace|grandi-aziende)$/);
+          if (window.location.hash === "#archive"){ window.location.hash = "#/multidisciplinary"; return; }
+          var m = window.location.hash.match(/^#\/(?:case\/(teamstorm|wandra|wowspace|grandi-aziende)|(multidisciplinary))$/);
           var wasOpen = document.body.classList.contains("case-open");
           if (m){
-            var name = m[1];
+            var name = m[1] || m[2];
             document.body.classList.add("case-open");
             Object.keys(cases).forEach(function(k){
               cases[k].classList.toggle("on", k === name);
