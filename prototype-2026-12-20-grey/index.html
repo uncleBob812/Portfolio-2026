@@ -85,7 +85,7 @@
         position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
         object-position:100% 50%;pointer-events:none;
         -webkit-user-select:none;user-select:none;
-        opacity:1;transition:opacity .3s cubic-bezier(.22,1,.36,1);filter:invert(1) grayscale(1) sepia(.22) contrast(1.05) brightness(1.02);opacity:.5;
+        opacity:1;transition:opacity .3s cubic-bezier(.22,1,.36,1);filter:invert(1) grayscale(1) sepia(.18) contrast(.92) brightness(1.08);opacity:.45;
       }
       .sticky.gl-live .poster{opacity:0}
       #gl{position:absolute;inset:0;pointer-events:none}
@@ -1179,7 +1179,7 @@
           /* Neutral tone mapping keeps the black face deep instead of
              ACES washing it into a grey gradient */
           renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.0;
+          renderer.toneMappingExposure = 1.18;
           glWrap.appendChild(renderer.domElement);
 
           scene = new THREE.Scene();
@@ -1191,11 +1191,15 @@
              RoomEnvironment and no cool fill/rim: the old blue-grey
              lights (0xe8eaec / 0xd7dade) made the white faces read
              blue-white and alien on warm paper. Hemisphere sky is
-             paper, ground is warm grey; key is warm, fill is paper. */
-          scene.add(new THREE.HemisphereLight(0xfaf5ea, 0xa79c8c, 0.68));
-          var key = new THREE.DirectionalLight(0xfff6e8, 1.4); key.position.set(4.5, 7, 2.5); scene.add(key);
-          var fill = new THREE.DirectionalLight(0xf4f1ea, 0.28); fill.position.set(-5, 1, 4); scene.add(fill);
-          var rim = new THREE.PointLight(0xfff0dd, 0.45, 22); rim.position.set(-3.4, -1, -2.5); scene.add(rim);
+             paper, ground is warm grey; key is warm, fill is paper.
+             Brightness lifted to the midpoint after Vladimir found
+             the first warm rig too dark: stronger hemisphere and
+             front fill so side faces read warm paper and the black
+             face keeps volume instead of a black hole. */
+          scene.add(new THREE.HemisphereLight(0xfaf5ea, 0xb8ab97, 1.0));
+          var key = new THREE.DirectionalLight(0xfff6e8, 1.6); key.position.set(4.5, 7, 2.5); scene.add(key);
+          var fill = new THREE.DirectionalLight(0xf7f0e2, 0.55); fill.position.set(-5, 1, 4); scene.add(fill);
+          var rim = new THREE.PointLight(0xfff0dd, 0.55, 22); rim.position.set(-3.4, -1, -2.5); scene.add(rim);
 
           pivot = new THREE.Group();
           pivot.rotation.order = "XYZ";
@@ -1225,6 +1229,10 @@
                 if (m.sheenColor) m.sheenColor.set(0x000000);
                 if ("anisotropy" in m) m.anisotropy = 0;
                 if ("clearcoat" in m) m.clearcoat = 0;
+                /* slight warm shadow lift: black albedo ignores
+                   light, so a whisper of warm emissive keeps the
+                   face deep but not a black hole */
+                if (m.emissive) { m.emissive.set(0x54504a); m.emissiveIntensity = 0.48; }
                 m.needsUpdate = true;
               });
             });
