@@ -40,6 +40,43 @@
       :focus-visible{outline:2px solid var(--accent);outline-offset:3px}
       .mono{font-family:"JetBrains Mono",ui-monospace,monospace}
 
+
+      /* ---------- preloader: paper cover while the cube loads ---------- */
+      #preloader{position:fixed;inset:0;z-index:200;background:var(--bg);
+        display:flex;flex-direction:column;align-items:center;justify-content:center;gap:26px;
+        transition:opacity .3s cubic-bezier(.22,1,.36,1),visibility .3s}
+      #preloader.done{opacity:0;visibility:hidden;pointer-events:none}
+      #preloader .pl-cube{position:relative;width:96px;height:96px}
+      #preloader .pl-face{position:absolute;inset:0}
+      #preloader .pl-top{background:#3a3d42;clip-path:polygon(50% 2%,96% 27%,50% 52%,4% 27%);
+        animation:pl-top .7s cubic-bezier(.22,1,.36,1) both}
+      #preloader .pl-left{background:#17181a;clip-path:polygon(4% 27%,50% 52%,50% 98%,4% 73%);
+        animation:pl-left .7s cubic-bezier(.22,1,.36,1) .08s both}
+      #preloader .pl-right{background:#8b8f96;clip-path:polygon(50% 52%,96% 27%,96% 73%,50% 98%);
+        animation:pl-right .7s cubic-bezier(.22,1,.36,1) .16s both}
+      #preloader .pl-eye{position:absolute;width:9px;height:9px;background:#f4f1ea;
+        animation:pl-eye .3s cubic-bezier(.22,1,.36,1) .55s both}
+      #preloader .pl-eye.a{left:22px;top:52px}
+      #preloader .pl-eye.b{left:38px;top:60px}
+      #preloader .pl-mouth{position:absolute;left:24px;top:70px;width:24px;height:7px;
+        background:#f4f1ea;animation:pl-eye .3s cubic-bezier(.22,1,.36,1) .65s both}
+      @keyframes pl-top{from{transform:translateY(-34px);opacity:0}to{transform:none;opacity:1}}
+      @keyframes pl-left{from{transform:translate(-30px,18px);opacity:0}to{transform:none;opacity:1}}
+      @keyframes pl-right{from{transform:translate(30px,18px);opacity:0}to{transform:none;opacity:1}}
+      @keyframes pl-eye{from{opacity:0}to{opacity:1}}
+      #preloader .pl-mark{font-family:"JetBrains Mono",monospace;font-weight:700;
+        font-size:17px;letter-spacing:-.02em}
+      #preloader .pl-track{width:min(240px,60vw);height:3px;background:rgba(23,24,26,.16)}
+      #preloader .pl-bar{display:block;height:100%;width:0;background:var(--ink);
+        transition:width .18s cubic-bezier(.22,1,.36,1)}
+      #preloader .pl-meta{font-family:"JetBrains Mono",monospace;font-size:11px;
+        letter-spacing:.18em;color:var(--muted);font-variant-numeric:tabular-nums}
+      @media (prefers-reduced-motion:reduce){
+        #preloader{transition:none}
+        #preloader .pl-face,#preloader .pl-eye,#preloader .pl-mouth{animation:none}
+        #preloader .pl-bar{transition:none}
+      }
+
       /* ---------- IDE gutter ---------- */
       .gutter{
         position:fixed;left:0;top:0;bottom:0;width:var(--gutter);z-index:40;
@@ -494,7 +531,7 @@
       body.js-anim .case-fig.in{opacity:1;transform:none}
       .case-fig picture{display:block}
       .case-fig img{
-        display:block;width:100%;height:auto;aspect-ratio:16/9;object-fit:cover;
+        display:block;width:100%;height:auto;aspect-ratio:auto;object-fit:contain;
         border:1px solid var(--line);background:var(--panel);
       }
       /* mobile case screens: designed portrait 4/5 compositions, composed
@@ -504,7 +541,7 @@
          carries the text. <picture> above swaps the file at the same
          breakpoint, so only the matching version downloads. */
       @media (max-width:720px){
-        .case-fig img{aspect-ratio:4/5}
+        .case-fig img{aspect-ratio:auto;object-fit:contain}
       }
       .case-fig figcaption{
         display:flex;gap:18px;align-items:baseline;padding:16px 2px 0;
@@ -516,8 +553,8 @@
       /* Behance-style case hero: existing cover screen full-bleed under
          title/lead/meta, rationale and detailed screens follow */
       .case-fig.case-hero{margin:52px -6vw 0}
-      .case-fig.case-hero img{aspect-ratio:16/9;object-fit:cover}
-      .case-fig.case-hero.natural img{aspect-ratio:16/10;object-fit:cover}
+      .case-fig.case-hero img{aspect-ratio:auto;object-fit:contain}
+      .case-fig.case-hero.natural img{aspect-ratio:auto;object-fit:contain}
       .case-fig.case-hero figcaption{padding-left:6vw;padding-right:6vw;max-width:none}
       @media(max-width:760px){
         .case-fig.case-hero{margin:40px -20px 0}
@@ -533,7 +570,7 @@
       .arch-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px 22px;margin-top:44px}
       .arch-item{text-decoration:none;color:var(--ink);display:block}
       .arch-item .arch-img{display:block;aspect-ratio:4/3;overflow:hidden;border:1px solid var(--line);background:var(--panel)}
-      .arch-item img{width:100%;height:100%;object-fit:cover;display:block;filter:grayscale(1);transition:filter .25s cubic-bezier(.22,1,.36,1)}
+      .arch-item img{width:100%;height:100%;object-fit:contain;display:block;filter:grayscale(1);transition:filter .25s cubic-bezier(.22,1,.36,1)}
       .arch-item .arch-txt{display:flex;align-items:center;justify-content:center;height:100%;font-family:"JetBrains Mono",monospace;font-size:13px;letter-spacing:.14em;color:var(--muted);text-align:center;padding:18px}
       .arch-item h3{margin:14px 0 4px;font-size:17px;letter-spacing:-.01em}
       .arch-item .arch-meta{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.1em;color:var(--accent);font-weight:700}
@@ -683,6 +720,50 @@
     </script>
   </head>
   <body id="top">
+    <div id="preloader" role="status" aria-label="Loading">
+      <div class="pl-cube" aria-hidden="true">
+        <span class="pl-face pl-top"></span><span class="pl-face pl-left"></span><span class="pl-face pl-right"></span>
+        <span class="pl-eye a"></span><span class="pl-eye b"></span><span class="pl-mouth"></span>
+      </div>
+      <div class="pl-mark">mr=]Cub(IQ)s</div>
+      <div class="pl-track" aria-hidden="true"><span class="pl-bar" id="plBar"></span></div>
+      <div class="pl-meta">&gt; SYS.LOADING <span id="plPct">0%</span></div>
+    </div>
+    <noscript><style>#preloader{display:none}</style></noscript>
+    <script>
+      /* Home preloader: paper cover until the cube is live, so the flat
+         poster + code watermark never reads as a half-loaded page.
+         Fast and bounded: min ~0.7s for the cube to assemble, hard cap
+         2.2s, skipped entirely on case/work/multidisciplinary routes. */
+      (function(){
+        var pl = document.getElementById("preloader");
+        if (!pl) return;
+        var h = location.hash || "";
+        if (/^#\/(case|work|multidisciplinary)/.test(h)) { pl.remove(); return; }
+        var bar = document.getElementById("plBar"), pct = document.getElementById("plPct");
+        var reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var t0 = performance.now(), MIN = reduced ? 0 : 700, MAX = 2200, done = false;
+        function finish(){
+          if (done) return; done = true;
+          bar.style.width = "100%"; pct.textContent = "100%";
+          setTimeout(function(){
+            pl.classList.add("done");
+            setTimeout(function(){ pl.remove(); }, reduced ? 0 : 350);
+          }, reduced ? 0 : 120);
+        }
+        (function tick(){
+          if (done) return;
+          var el = performance.now() - t0;
+          var live = !!document.querySelector(".sticky.gl-live");
+          var ready = document.readyState === "complete";
+          var p = Math.min(92, Math.round(el / MAX * 100));
+          if (live) p = Math.max(p, 96);
+          bar.style.width = p + "%"; pct.textContent = p + "%";
+          if ((live && el >= MIN) || (ready && el >= MAX) || el >= MAX + 800) { finish(); return; }
+          requestAnimationFrame(tick);
+        })();
+      })();
+    </script>
     <div class="gutter" id="gutter" aria-hidden="true"></div>
 
     <header>
@@ -1111,7 +1192,7 @@
           <div><dt>TEAM</dt><dd>PMs Alessio Panari, Valentina Frisotti, Alberto Servetti · Dev Reply</dd></div>
         </dl>
         <figure class="case-fig natural case-hero">
-          <img data-src="assets/cases/wowspace-01.jpg" fetchpriority="high" decoding="async" alt="Cover. One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product." />
+          <img width="1400" height="788" data-src="assets/cases/wowspace-01.jpg" fetchpriority="high" decoding="async" alt="Cover. One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product." />
           <figcaption><b>01</b><span><strong>Cover.</strong> One cloud for photos, videos and documents — a bold yellow/black identity carrying a calm, scannable product.</span></figcaption>
         </figure>
         <div class="case-rationale">
@@ -1133,31 +1214,31 @@
           <p class="kpi-note">No audited product metrics are public for this case. KPI ranges are realistic design targets for a pilot, not measured results; user and flow framing follows the shipped screens.</p>
         </div>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-02.jpg" loading="lazy" decoding="async" alt="Design system. Colour and typography first: SF Pro on iOS, Roboto on Android, one yellow accent reserved for action and brand." />
+          <img width="1400" height="1807" data-src="assets/cases/wowspace-02.jpg" loading="lazy" decoding="async" alt="Design system. Colour and typography first: SF Pro on iOS, Roboto on Android, one yellow accent reserved for action and brand." />
           <figcaption><b>02</b><span><strong>Design system.</strong> Colour and typography first: SF Pro on iOS, Roboto on Android, one yellow accent reserved for action and brand.</span></figcaption>
         </figure>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-03.jpg" loading="lazy" decoding="async" alt="Buttons & icons. A small, strict component set — primary actions, states and icons systematised before screens multiplied." />
+          <img width="1400" height="681" data-src="assets/cases/wowspace-03.jpg" loading="lazy" decoding="async" alt="Buttons & icons. A small, strict component set — primary actions, states and icons systematised before screens multiplied." />
           <figcaption><b>03</b><span><strong>Buttons & icons.</strong> A small, strict component set — primary actions, states and icons systematised before screens multiplied.</span></figcaption>
         </figure>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-04.jpg" loading="lazy" decoding="async" alt="App design. Entry flows kept short: sign-in and account creation on the same visual language as the product inside." />
+          <img width="1400" height="1558" data-src="assets/cases/wowspace-04.jpg" loading="lazy" decoding="async" alt="App design. Entry flows kept short: sign-in and account creation on the same visual language as the product inside." />
           <figcaption><b>04</b><span><strong>App design.</strong> Entry flows kept short: sign-in and account creation on the same visual language as the product inside.</span></figcaption>
         </figure>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-05.jpg" loading="lazy" decoding="async" alt="Core screens. Gallery, files and sharing in hand — dense personal content stays legible because chrome stays quiet." />
+          <img width="1400" height="1738" data-src="assets/cases/wowspace-05.jpg" loading="lazy" decoding="async" alt="Core screens. Gallery, files and sharing in hand — dense personal content stays legible because chrome stays quiet." />
           <figcaption><b>05</b><span><strong>Core screens.</strong> Gallery, files and sharing in hand — dense personal content stays legible because chrome stays quiet.</span></figcaption>
         </figure>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-06.jpg" loading="lazy" decoding="async" alt="Profile & sharing. Account, storage and who-has-access surfaces: trust is a screen, not a settings page." />
+          <img width="1400" height="1057" data-src="assets/cases/wowspace-06.jpg" loading="lazy" decoding="async" alt="Profile & sharing. Account, storage and who-has-access surfaces: trust is a screen, not a settings page." />
           <figcaption><b>06</b><span><strong>Profile & sharing.</strong> Account, storage and who-has-access surfaces: trust is a screen, not a settings page.</span></figcaption>
         </figure>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-07.jpg" loading="lazy" decoding="async" alt="Web version. The same objects and patterns on desktop — sync across devices without relearning the product." />
+          <img width="1400" height="911" data-src="assets/cases/wowspace-07.jpg" loading="lazy" decoding="async" alt="Web version. The same objects and patterns on desktop — sync across devices without relearning the product." />
           <figcaption><b>07</b><span><strong>Web version.</strong> The same objects and patterns on desktop — sync across devices without relearning the product.</span></figcaption>
         </figure>
         <figure class="case-fig natural">
-          <img data-src="assets/cases/wowspace-08.jpg" loading="lazy" decoding="async" alt="Motion / 3D. The looping cloud was built in Cinema 4D PyroCluster when no suitable stock loop existed." />
+          <img width="1400" height="1054" data-src="assets/cases/wowspace-08.jpg" loading="lazy" decoding="async" alt="Motion / 3D. The looping cloud was built in Cinema 4D PyroCluster when no suitable stock loop existed." />
           <figcaption><b>08</b><span><strong>Motion / 3D.</strong> The looping cloud was built in Cinema 4D PyroCluster when no suitable stock loop existed.</span></figcaption>
         </figure>
         <a class="case-next" href="#/case/grandi-aziende">
@@ -1185,7 +1266,7 @@
           <div><dt>CREDITS</dt><dd>Angelo Artuso (web marketing), Matteo Nossa (development)</dd></div>
         </dl>
         <figure class="case-fig natural case-hero">
-          <img data-src="assets/cases/grandi-01-hero.jpg" fetchpriority="high" decoding="async" alt="Responsive. Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone." />
+          <img width="1600" height="938" data-src="assets/cases/grandi-01-hero.jpg" fetchpriority="high" decoding="async" alt="Responsive. Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone." />
           <figcaption><b>01</b><span><strong>Responsive.</strong> Desktop and mobile designed together — the enterprise offer holds its hierarchy on a phone.</span></figcaption>
         </figure>
         <div class="case-rationale">
@@ -1258,112 +1339,112 @@
         <p class="case-lead">The visual side of seventeen years: branding, 3D, motion and advertising from earlier years, with honest roles on every piece. Product and UX work stays on the home index — this page is the craft behind it, and new visual work lands here.</p>
         <div class="arch-grid">
           <a class="arch-item" href="#/work/theo">
-            <span class="arch-img"><img data-src="assets/multi/theo-icn.jpg" alt="Theo — Web Promo" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/theo-icn.jpg" alt="Theo — Web Promo" loading="lazy" /></span>
             <h3>Theo — Web Promo</h3><span class="arch-meta">MOTION · STORYBOARD</span>
             <p>Storyboard, style and animation, solo. Agency SonceTech.</p>
           </a>
           <a class="arch-item" href="#/work/giovani-leoni">
-            <span class="arch-img"><img data-src="assets/multi/giovani-leoni-sm.jpg" alt="Giovani Leoni — AD Concept" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/giovani-leoni-sm.jpg" alt="Giovani Leoni — AD Concept" loading="lazy" /></span>
             <h3>Giovani Leoni — AD Concept</h3><span class="arch-meta">ADVERTISING · 2013</span>
             <p>Anti-stereotype campaign concept, 24-hour contest, with Alessia Cammarano.</p>
           </a>
           <a class="arch-item" href="#/work/brembo">
-            <span class="arch-img"><img data-src="assets/multi/brembo-concept.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/brembo-concept.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></span>
             <h3>Untitled Brand — Brembo</h3><span class="arch-meta">3D · ADVERTISING · 2013</span>
             <p>Technical 3D visualisation from sketch and colour correction. ICS ADV.</p>
           </a>
           <a class="arch-item" href="#/work/positive-wallpapers">
-            <span class="arch-img"><img data-src="assets/multi/01-positive-wallpapers.jpg" alt="Positive Wallpapers" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/01-positive-wallpapers.jpg" alt="Positive Wallpapers" loading="lazy" /></span>
             <h3>Positive Wallpapers</h3><span class="arch-meta">3D · EXPERIMENT</span>
             <p>Render, light and Photoshop experiments on Ovetto Sweet models.</p>
           </a>
           <a class="arch-item" href="#/work/seletti">
-            <span class="arch-img"><img data-src="assets/multi/seletti-bw.jpg" alt="Seletti — AD Concept" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/seletti-bw.jpg" alt="Seletti — AD Concept" loading="lazy" /></span>
             <h3>Seletti — AD Concept</h3><span class="arch-meta">3D · ART DIRECTION</span>
             <p>Two concepts, decor collection modelled in 3D from scratch.</p>
           </a>
           <a class="arch-item" href="#/work/arval-billboard">
-            <span class="arch-img"><img data-src="assets/multi/arva-outdoor.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/arva-outdoor.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></span>
             <h3>Arval Usato Certo — Billboard</h3><span class="arch-meta">3D · OUTDOOR</span>
             <p>3×9 m outdoor, large-format 3D render and prepress. ICS ADV.</p>
           </a>
           <a class="arch-item" href="#/work/road-script">
-            <span class="arch-img"><img data-src="assets/multi/arval-roadscript.jpg" alt="Road Script" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/arval-roadscript.jpg" alt="Road Script" loading="lazy" /></span>
             <h3>Road Script</h3><span class="arch-meta">3D · TYPOGRAPHY</span>
             <p>3D typography built over two days and a weekend.</p>
           </a>
           <a class="arch-item" href="#/work/dark-tower">
-            <span class="arch-img"><img data-src="assets/multi/bookcover-king.jpg" alt="Dark Tower Cycle" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/bookcover-king.jpg" alt="Dark Tower Cycle" loading="lazy" /></span>
             <h3>Dark Tower Cycle</h3><span class="arch-meta">EDITORIAL</span>
             <p>Stephen King covers: typography deforms into each book's icon.</p>
           </a>
           <a class="arch-item" href="#/work/arval-innovation-lab">
-            <span class="arch-img"><img data-src="assets/multi/arv-innlab-bw.jpg" alt="Arval Innovation Lab" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/arv-innlab-bw.jpg" alt="Arval Innovation Lab" loading="lazy" /></span>
             <h3>Arval Innovation Lab</h3><span class="arch-meta">MOTION · INFOGRAPHIC</span>
             <p>Moodboard and storyboard to animation, print infographic redesigned for motion.</p>
           </a>
           <a class="arch-item" href="#/work/top-games">
-            <span class="arch-img"><img data-src="assets/multi/top-games-bw.jpg" alt="Top Games — TV Ident" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/top-games-bw.jpg" alt="Top Games — TV Ident" loading="lazy" /></span>
             <h3>Top Games — TV Ident</h3><span class="arch-meta">3D ANIMATION · TV</span>
             <p>8-bit retro ident against generic TV language. ICS ADV.</p>
           </a>
           <a class="arch-item" href="#/work/ovetto-sweet">
-            <span class="arch-img"><img data-src="assets/multi/sweet-bw.jpg" alt="Ovetto Sweet — TV Promo" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/sweet-bw.jpg" alt="Ovetto Sweet — TV Promo" loading="lazy" /></span>
             <h3>Ovetto Sweet — TV Promo</h3><span class="arch-meta">3D ANIMATION</span>
             <p>Chocolate-textured 3D eggs, heart explosion, compositing and grade.</p>
           </a>
           <a class="arch-item" href="#/work/cnr-lab">
-            <span class="arch-img"><img data-src="assets/multi/cnr-bw.jpg" alt="CNR Lab — Web/TV Promo" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/cnr-bw.jpg" alt="CNR Lab — Web/TV Promo" loading="lazy" /></span>
             <h3>CNR Lab — Web/TV Promo</h3><span class="arch-meta">3D ANIMATION</span>
             <p>Storyboard, styleframes, 3D logo animation, render and post.</p>
           </a>
           <a class="arch-item" href="#/work/65-plus">
-            <span class="arch-img"><img data-src="assets/multi/65plus-bw.jpg" alt="65 Plus — Logo" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/65plus-bw.jpg" alt="65 Plus — Logo" loading="lazy" /></span>
             <h3>65 Plus — Logo</h3><span class="arch-meta">LOGO · 3D</span>
             <p>Perspective and vector redraw of an existing concept — concept not mine, stated honestly.</p>
           </a>
           <a class="arch-item" href="#/work/beltrade">
-            <span class="arch-img"><img data-src="assets/multi/beltradeicn.jpg" alt="Beltrade — Logo" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/beltradeicn.jpg" alt="Beltrade — Logo" loading="lazy" /></span>
             <h3>Beltrade — Logo</h3><span class="arch-meta">LOGO</span>
             <p>Logo proposal for Palazzo Beltrade, Milan. ICS ADV.</p>
           </a>
           <a class="arch-item" href="#/work/euvis">
-            <span class="arch-img"><img data-src="assets/multi/euvis-bw.jpg" alt="Euvis — Book Cover" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/euvis-bw.jpg" alt="Euvis — Book Cover" loading="lazy" /></span>
             <h3>Euvis — Book Cover</h3><span class="arch-meta">EDITORIAL · ART DIRECTION</span>
             <p>Restrained graphics for an older readership, cover and layout.</p>
           </a>
           <a class="arch-item" href="#/work/uberbeard">
-            <span class="arch-img"><img data-src="assets/multi/uberbeard-bw.jpg" alt="Uberbeard — HTML Animation" loading="lazy" /></span>
+            <span class="arch-img"><img width="400" height="300" data-src="assets/multi/uberbeard-bw.jpg" alt="Uberbeard — HTML Animation" loading="lazy" /></span>
             <h3>Uberbeard — HTML Animation</h3><span class="arch-meta">WEB · ANIMATION</span>
             <p>Responsive cross-device character animation. JWT Digital.</p>
           </a>
           <a class="arch-item" href="#/work/zenith">
-            <span class="arch-img"><img data-src="assets/multi/zenith-web.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></span>
+            <span class="arch-img"><img width="800" height="450" data-src="assets/multi/zenith-web.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></span>
             <h3>Zenith — Website &amp; Social</h3><span class="arch-meta">WEB · GRAPHIC DESIGN</span>
             <p>Site built from concept to HTML: clean graphics for simple navigation and access, mobile version and social page in one look &amp; feel. ICS ADV.</p>
           </a>
           <a class="arch-item" href="#/work/rentamamma">
-            <span class="arch-img"><img data-src="assets/multi/rentamamma.jpg" alt="RentaMamma — Website" loading="lazy" /></span>
+            <span class="arch-img"><img width="800" height="450" data-src="assets/multi/rentamamma.jpg" alt="RentaMamma — Website" loading="lazy" /></span>
             <h3>RentaMamma — Website</h3><span class="arch-meta">WEB DESIGN</span>
             <p>Web designer role: print-brochure artwork reworked into a functional website and a new usage experience.</p>
           </a>
           <a class="arch-item" href="#/work/heart">
-            <span class="arch-img"><img data-src="assets/multi/heart-logo.jpg" alt="Heart — Identity" loading="lazy" /></span>
+            <span class="arch-img"><img width="800" height="450" data-src="assets/multi/heart-logo.jpg" alt="Heart — Identity" loading="lazy" /></span>
             <h3>Heart — Identity</h3><span class="arch-meta">IDENTITY · D&amp;AD CONTEST</span>
             <p>Identity for an art gallery touring hospitals: exhibition space, infographics and interior signage. School project, tutor Franco Achili.</p>
           </a>
           <a class="arch-item" href="#/work/energin">
-            <span class="arch-img"><img data-src="assets/multi/energin-logo.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></span>
+            <span class="arch-img"><img width="800" height="450" data-src="assets/multi/energin-logo.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></span>
             <h3>Energin — Identity &amp; Packaging</h3><span class="arch-meta">NAMING · IDENTITY · PACKAGING</span>
             <p>Brand identity and product design for a new-generation energy drink: less aggressive, ergonomic, futuristic.</p>
           </a>
           <a class="arch-item" href="#/work/dancing-thorns">
-            <span class="arch-img"><img data-src="assets/multi/dancing-thorns-cover.jpg" alt="Dancing Thorns" loading="lazy" /></span>
+            <span class="arch-img"><img width="404" height="316" data-src="assets/multi/dancing-thorns-cover.jpg" alt="Dancing Thorns" loading="lazy" /></span>
             <h3>Dancing Thorns</h3><span class="arch-meta">3D · MOTION · 2023</span>
             <p>VR modelling in Gravity Sketch, Blender shading, After Effects post. Personal work.</p>
           </a>
           <a class="arch-item" href="#/work/humane-capital">
-            <span class="arch-img"><img data-src="assets/multi/humane-capital-cover.jpg" alt="Humane Capital — Book Cover" loading="lazy" /></span>
+            <span class="arch-img"><img width="404" height="316" data-src="assets/multi/humane-capital-cover.jpg" alt="Humane Capital — Book Cover" loading="lazy" /></span>
             <h3>Humane Capital — Book Cover</h3><span class="arch-meta">EDITORIAL · 3D · 2018</span>
             <p>Art direction, graphic design and 3D modelling for Vlatka Hlupić's book.</p>
           </a>
@@ -1385,7 +1466,7 @@
           <div><dt>ROLE</dt><dd>Storyboard, style, assets, animation — solo</dd></div>
           <div><dt>CREDITS</dt><dd>Agency: SonceTech</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/theo-icn.jpg" alt="Theo — Web Promo" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="400" height="300" data-src="assets/multi/theo-icn.jpg" alt="Theo — Web Promo" loading="lazy" /></figure>
         <div class="case-foot-links"><a class="chip" href="https://vimeo.com/103078145" target="_blank" rel="noopener">WATCH THE VIDEO ↗</a></div>
         <a class="case-next" href="#/work/giovani-leoni"><span class="lbl">NEXT WORK →</span><span class="ttl">Giovani Leoni — AD Concept</span><span class="sub">ADVERTISING · 2013</span></a>
       </section>
@@ -1400,7 +1481,7 @@
           <div><dt>ROLE</dt><dd>Art direction, graphic design, 3D</dd></div>
           <div><dt>CREDITS</dt><dd>With Alessia Cammarano · Giovani Leoni contest</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/giovani-leoni-01.jpg" alt="Giovani Leoni — AD Concept" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="800" height="686" data-src="assets/multi/giovani-leoni-01.jpg" alt="Giovani Leoni — AD Concept" loading="lazy" /></figure>
         <a class="case-next" href="#/work/brembo"><span class="lbl">NEXT WORK →</span><span class="ttl">Untitled Brand — Brembo</span><span class="sub">3D · ADVERTISING · 2013</span></a>
       </section>
       <section class="case-view" id="work-brembo" data-work-page="brembo" data-title="Untitled Brand — Brembo · Mr Cubix" aria-label="Untitled Brand — Brembo">
@@ -1414,8 +1495,8 @@
           <div><dt>ROLE</dt><dd>Technical 3D visualisation, colour correction</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi, Michele Salati · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/brembo-01.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/brembo-02.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="800" height="686" data-src="assets/multi/brembo-01.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="686" data-src="assets/multi/brembo-02.jpg" alt="Untitled Brand — Brembo" loading="lazy" /></figure>
         <a class="case-next" href="#/work/positive-wallpapers"><span class="lbl">NEXT WORK →</span><span class="ttl">Positive Wallpapers</span><span class="sub">3D · EXPERIMENT</span></a>
       </section>
       <section class="case-view" id="work-positive-wallpapers" data-work-page="positive-wallpapers" data-title="Positive Wallpapers · Mr Cubix" aria-label="Positive Wallpapers">
@@ -1429,7 +1510,7 @@
           <div><dt>ROLE</dt><dd>Render, light, Photoshop — solo</dd></div>
           <div><dt>CREDITS</dt><dd>Personal work</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/positive-wallpapers-01.jpg" alt="Positive Wallpapers" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1024" height="933" data-src="assets/multi/positive-wallpapers-01.jpg" alt="Positive Wallpapers" loading="lazy" /></figure>
         <a class="case-next" href="#/work/seletti"><span class="lbl">NEXT WORK →</span><span class="ttl">Seletti — AD Concept</span><span class="sub">3D · ART DIRECTION</span></a>
       </section>
       <section class="case-view" id="work-seletti" data-work-page="seletti" data-title="Seletti — AD Concept · Mr Cubix" aria-label="Seletti — AD Concept">
@@ -1443,9 +1524,9 @@
           <div><dt>ROLE</dt><dd>Art direction, 3D modelling</dd></div>
           <div><dt>CREDITS</dt><dd>With Lali Fioravanti</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/seletti-01.jpg" alt="Seletti — AD Concept" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/seletti-02.jpg" alt="Seletti — AD Concept" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/seletti-03.jpg" alt="Seletti — AD Concept" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="800" height="686" data-src="assets/multi/seletti-01.jpg" alt="Seletti — AD Concept" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="686" data-src="assets/multi/seletti-02.jpg" alt="Seletti — AD Concept" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="686" data-src="assets/multi/seletti-03.jpg" alt="Seletti — AD Concept" loading="lazy" /></figure>
         <a class="case-next" href="#/work/arval-billboard"><span class="lbl">NEXT WORK →</span><span class="ttl">Arval Usato Certo — Billboard</span><span class="sub">3D · OUTDOOR</span></a>
       </section>
       <section class="case-view" id="work-arval-billboard" data-work-page="arval-billboard" data-title="Arval Usato Certo — Billboard · Mr Cubix" aria-label="Arval Usato Certo — Billboard">
@@ -1459,8 +1540,8 @@
           <div><dt>ROLE</dt><dd>Large-format 3D render, prepress</dd></div>
           <div><dt>CREDITS</dt><dd>ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/arval-billboard-01.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/arval-billboard-02.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="600" height="900" data-src="assets/multi/arval-billboard-01.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="600" height="547" data-src="assets/multi/arval-billboard-02.jpg" alt="Arval Usato Certo — Billboard" loading="lazy" /></figure>
         <a class="case-next" href="#/work/road-script"><span class="lbl">NEXT WORK →</span><span class="ttl">Road Script</span><span class="sub">3D · TYPOGRAPHY</span></a>
       </section>
       <section class="case-view" id="work-road-script" data-work-page="road-script" data-title="Road Script · Mr Cubix" aria-label="Road Script">
@@ -1474,9 +1555,9 @@
           <div><dt>ROLE</dt><dd>3D typography</dd></div>
           <div><dt>CREDITS</dt><dd>With Paolo Airaghi</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/road-script-01.jpg" alt="Road Script" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/road-script-02.jpg" alt="Road Script" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/road-script-03.jpg" alt="Road Script" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/road-script-01.jpg" alt="Road Script" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="894" data-src="assets/multi/road-script-02.jpg" alt="Road Script" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="894" data-src="assets/multi/road-script-03.jpg" alt="Road Script" loading="lazy" /></figure>
         <a class="case-next" href="#/work/dark-tower"><span class="lbl">NEXT WORK →</span><span class="ttl">Dark Tower Cycle</span><span class="sub">EDITORIAL</span></a>
       </section>
       <section class="case-view" id="work-dark-tower" data-work-page="dark-tower" data-title="Dark Tower Cycle · Mr Cubix" aria-label="Dark Tower Cycle">
@@ -1490,11 +1571,11 @@
           <div><dt>ROLE</dt><dd>Cover design, typography</dd></div>
           <div><dt>CREDITS</dt><dd>School project</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/dark-tower-01.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dark-tower-02.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dark-tower-03.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dark-tower-04.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dark-tower-05.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="800" height="567" data-src="assets/multi/dark-tower-01.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="205" height="299" data-src="assets/multi/dark-tower-02.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="205" height="299" data-src="assets/multi/dark-tower-03.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="205" height="299" data-src="assets/multi/dark-tower-04.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="205" height="299" data-src="assets/multi/dark-tower-05.jpg" alt="Dark Tower Cycle" loading="lazy" /></figure>
         <a class="case-next" href="#/work/arval-innovation-lab"><span class="lbl">NEXT WORK →</span><span class="ttl">Arval Innovation Lab</span><span class="sub">MOTION · INFOGRAPHIC</span></a>
       </section>
       <section class="case-view" id="work-arval-innovation-lab" data-work-page="arval-innovation-lab" data-title="Arval Innovation Lab · Mr Cubix" aria-label="Arval Innovation Lab">
@@ -1508,7 +1589,7 @@
           <div><dt>ROLE</dt><dd>Moodboard, storyboard, animation</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi, Ambra Adelasco · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/arv-innlab-bw.jpg" alt="Arval Innovation Lab" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="400" height="300" data-src="assets/multi/arv-innlab-bw.jpg" alt="Arval Innovation Lab" loading="lazy" /></figure>
         <div class="case-foot-links"><a class="chip" href="https://vimeo.com/95959979" target="_blank" rel="noopener">WATCH THE VIDEO ↗</a></div>
         <a class="case-next" href="#/work/top-games"><span class="lbl">NEXT WORK →</span><span class="ttl">Top Games — TV Ident</span><span class="sub">3D ANIMATION · TV</span></a>
       </section>
@@ -1523,7 +1604,7 @@
           <div><dt>ROLE</dt><dd>3D animation</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi, Laura Toffolo · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/top-games-01.jpg" alt="Top Games — TV Ident" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/top-games-01.jpg" alt="Top Games — TV Ident" loading="lazy" /></figure>
         <div class="case-foot-links"><a class="chip" href="https://vimeo.com/99977087" target="_blank" rel="noopener">WATCH THE VIDEO ↗</a></div>
         <a class="case-next" href="#/work/ovetto-sweet"><span class="lbl">NEXT WORK →</span><span class="ttl">Ovetto Sweet — TV Promo</span><span class="sub">3D ANIMATION</span></a>
       </section>
@@ -1538,7 +1619,7 @@
           <div><dt>ROLE</dt><dd>3D modelling, animation, compositing, grade</dd></div>
           <div><dt>CREDITS</dt><dd>Riccardo Albertazzi · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/sweet-bw.jpg" alt="Ovetto Sweet — TV Promo" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="400" height="300" data-src="assets/multi/sweet-bw.jpg" alt="Ovetto Sweet — TV Promo" loading="lazy" /></figure>
         <div class="case-foot-links"><a class="chip" href="https://vimeo.com/35150040" target="_blank" rel="noopener">WATCH THE VIDEO ↗</a></div>
         <a class="case-next" href="#/work/cnr-lab"><span class="lbl">NEXT WORK →</span><span class="ttl">CNR Lab — Web/TV Promo</span><span class="sub">3D ANIMATION</span></a>
       </section>
@@ -1553,7 +1634,7 @@
           <div><dt>ROLE</dt><dd>Storyboard, styleframes, 3D logo animation, render, post</dd></div>
           <div><dt>CREDITS</dt><dd>Riccardo Albertazzi · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/cnr-bw.jpg" alt="CNR Lab — Web/TV Promo" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="400" height="300" data-src="assets/multi/cnr-bw.jpg" alt="CNR Lab — Web/TV Promo" loading="lazy" /></figure>
         <div class="case-foot-links"><a class="chip" href="https://vimeo.com/43243627" target="_blank" rel="noopener">WATCH THE VIDEO ↗</a></div>
         <a class="case-next" href="#/work/65-plus"><span class="lbl">NEXT WORK →</span><span class="ttl">65 Plus — Logo</span><span class="sub">LOGO · 3D</span></a>
       </section>
@@ -1568,8 +1649,8 @@
           <div><dt>ROLE</dt><dd>Perspective, 3D sphere, vector redraw</dd></div>
           <div><dt>CREDITS</dt><dd>ICS ADV · concept not mine, stated honestly</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/65-plus-01.jpg" alt="65 Plus — Logo" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/65-plus-02.jpg" alt="65 Plus — Logo" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/65-plus-01.jpg" alt="65 Plus — Logo" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="788" data-src="assets/multi/65-plus-02.jpg" alt="65 Plus — Logo" loading="lazy" /></figure>
         <a class="case-next" href="#/work/beltrade"><span class="lbl">NEXT WORK →</span><span class="ttl">Beltrade — Logo</span><span class="sub">LOGO</span></a>
       </section>
       <section class="case-view" id="work-beltrade" data-work-page="beltrade" data-title="Beltrade — Logo · Mr Cubix" aria-label="Beltrade — Logo">
@@ -1583,10 +1664,10 @@
           <div><dt>ROLE</dt><dd>Logo design</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/beltrade-01.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/beltrade-02.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/beltrade-03.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/beltrade-04.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/beltrade-01.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="533" data-src="assets/multi/beltrade-02.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="582" data-src="assets/multi/beltrade-03.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="591" data-src="assets/multi/beltrade-04.jpg" alt="Beltrade — Logo" loading="lazy" /></figure>
         <a class="case-next" href="#/work/euvis"><span class="lbl">NEXT WORK →</span><span class="ttl">Euvis — Book Cover</span><span class="sub">EDITORIAL · ART DIRECTION</span></a>
       </section>
       <section class="case-view" id="work-euvis" data-work-page="euvis" data-title="Euvis — Book Cover · Mr Cubix" aria-label="Euvis — Book Cover">
@@ -1600,8 +1681,8 @@
           <div><dt>ROLE</dt><dd>Art direction, cover and layout</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi, Ambra Adelasco · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/euvis-01.jpg" alt="Euvis — Book Cover" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/euvis-02.jpg" alt="Euvis — Book Cover" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="800" height="567" data-src="assets/multi/euvis-01.jpg" alt="Euvis — Book Cover" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="800" height="574" data-src="assets/multi/euvis-02.jpg" alt="Euvis — Book Cover" loading="lazy" /></figure>
         <a class="case-next" href="#/work/uberbeard"><span class="lbl">NEXT WORK →</span><span class="ttl">Uberbeard — HTML Animation</span><span class="sub">WEB · ANIMATION</span></a>
       </section>
       <section class="case-view" id="work-uberbeard" data-work-page="uberbeard" data-title="Uberbeard — HTML Animation · Mr Cubix" aria-label="Uberbeard — HTML Animation">
@@ -1615,7 +1696,7 @@
           <div><dt>ROLE</dt><dd>Responsive character animation</dd></div>
           <div><dt>CREDITS</dt><dd>Michele Salati · JWT Digital</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/uberbeard-01.jpg" alt="Uberbeard — HTML Animation" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1024" height="933" data-src="assets/multi/uberbeard-01.jpg" alt="Uberbeard — HTML Animation" loading="lazy" /></figure>
         <a class="case-next" href="#/work/zenith"><span class="lbl">NEXT WORK →</span><span class="ttl">Zenith — Website &amp; Social</span><span class="sub">WEB · GRAPHIC DESIGN</span></a>
       </section>
       <section class="case-view" id="work-zenith" data-work-page="zenith" data-title="Zenith — Website &amp; Social · Mr Cubix" aria-label="Zenith — Website &amp; Social">
@@ -1629,9 +1710,9 @@
           <div><dt>ROLE</dt><dd>Concept to HTML, mobile version, social page</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi, Ambra Adelasco · ICS ADV</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/zenith-01.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/zenith-02.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/zenith-03.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/zenith-01.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="788" data-src="assets/multi/zenith-02.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="1514" data-src="assets/multi/zenith-03.jpg" alt="Zenith — Website &amp; Social" loading="lazy" /></figure>
         <a class="case-next" href="#/work/rentamamma"><span class="lbl">NEXT WORK →</span><span class="ttl">RentaMamma — Website</span><span class="sub">WEB DESIGN</span></a>
       </section>
       <section class="case-view" id="work-rentamamma" data-work-page="rentamamma" data-title="RentaMamma — Website · Mr Cubix" aria-label="RentaMamma — Website">
@@ -1645,8 +1726,8 @@
           <div><dt>ROLE</dt><dd>Web designer: print artwork reworked for web</dd></div>
           <div><dt>CREDITS</dt><dd>Paolo Airaghi, Michele Salati</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/rentamamma-01.jpg" alt="RentaMamma — Website" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/rentamamma-02.jpg" alt="RentaMamma — Website" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/rentamamma-01.jpg" alt="RentaMamma — Website" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="788" data-src="assets/multi/rentamamma-02.jpg" alt="RentaMamma — Website" loading="lazy" /></figure>
         <a class="case-next" href="#/work/heart"><span class="lbl">NEXT WORK →</span><span class="ttl">Heart — Identity</span><span class="sub">IDENTITY · D&amp;AD CONTEST</span></a>
       </section>
       <section class="case-view" id="work-heart" data-work-page="heart" data-title="Heart — Identity · Mr Cubix" aria-label="Heart — Identity">
@@ -1660,14 +1741,14 @@
           <div><dt>ROLE</dt><dd>Identity, exhibition space, infographics, signage</dd></div>
           <div><dt>CREDITS</dt><dd>D&amp;AD contest · tutor Franco Achili</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/heart-01.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-02.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-03.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-04.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-05.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-06.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-07.jpg" alt="Heart — Identity" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/heart-08.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/heart-01.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-02.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-03.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-04.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-05.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-06.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-07.jpg" alt="Heart — Identity" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/heart-08.jpg" alt="Heart — Identity" loading="lazy" /></figure>
         <a class="case-next" href="#/work/energin"><span class="lbl">NEXT WORK →</span><span class="ttl">Energin — Identity &amp; Packaging</span><span class="sub">NAMING · IDENTITY · PACKAGING</span></a>
       </section>
       <section class="case-view" id="work-energin" data-work-page="energin" data-title="Energin — Identity &amp; Packaging · Mr Cubix" aria-label="Energin — Identity &amp; Packaging">
@@ -1681,11 +1762,11 @@
           <div><dt>ROLE</dt><dd>Naming, brand identity, product and packaging design</dd></div>
           <div><dt>CREDITS</dt><dd>New brand concept</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/energin-01.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/energin-02.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/energin-03.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/energin-04.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/energin-05.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/energin-01.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/energin-02.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/energin-03.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/energin-04.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="200" height="113" data-src="assets/multi/energin-05.jpg" alt="Energin — Identity &amp; Packaging" loading="lazy" /></figure>
         <a class="case-next" href="#/work/dancing-thorns"><span class="lbl">NEXT WORK →</span><span class="ttl">Dancing Thorns</span><span class="sub">3D · MOTION · 2023</span></a>
       </section>
       <section class="case-view" id="work-dancing-thorns" data-work-page="dancing-thorns" data-title="Dancing Thorns · Mr Cubix" aria-label="Dancing Thorns">
@@ -1699,11 +1780,11 @@
           <div><dt>ROLE</dt><dd>VR modelling, shading, post — solo</dd></div>
           <div><dt>CREDITS</dt><dd>Personal work</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/dancing-thorns-01.jpg" alt="Dancing Thorns — three iridescent figures in motion" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dancing-thorns-02.jpg" alt="Dancing Thorns — wireframe of the figures" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dancing-thorns-03.jpg" alt="Dancing Thorns — untextured clay model" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dancing-thorns-04.jpg" alt="Dancing Thorns — shading in Blender" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/dancing-thorns-05.jpg" alt="Dancing Thorns — post-production in After Effects" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="734" data-src="assets/multi/dancing-thorns-01.jpg" alt="Dancing Thorns — three iridescent figures in motion" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="734" data-src="assets/multi/dancing-thorns-02.jpg" alt="Dancing Thorns — wireframe of the figures" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="734" data-src="assets/multi/dancing-thorns-03.jpg" alt="Dancing Thorns — untextured clay model" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="726" data-src="assets/multi/dancing-thorns-04.jpg" alt="Dancing Thorns — shading in Blender" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="749" data-src="assets/multi/dancing-thorns-05.jpg" alt="Dancing Thorns — post-production in After Effects" loading="lazy" /></figure>
         <a class="case-next" href="#/work/humane-capital"><span class="lbl">NEXT WORK →</span><span class="ttl">Humane Capital — Book Cover</span><span class="sub">EDITORIAL · 3D · 2018</span></a>
       </section>
       <section class="case-view" id="work-humane-capital" data-work-page="humane-capital" data-title="Humane Capital — Book Cover · Mr Cubix" aria-label="Humane Capital — Book Cover">
@@ -1717,9 +1798,9 @@
           <div><dt>ROLE</dt><dd>Art direction, graphic design, 3D modelling</dd></div>
           <div><dt>CREDITS</dt><dd>Vlatka Hlupić, “Humane Capital”</dd></div>
         </dl>
-        <figure class="case-fig case-hero natural"><img data-src="assets/multi/humane-capital-01.jpg" alt="Humane Capital — the finished book cover" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/humane-capital-02.jpg" alt="Humane Capital — faceted green heart over a rising arrow" loading="lazy" /></figure>
-        <figure class="case-fig natural"><img data-src="assets/multi/humane-capital-03.jpg" alt="Humane Capital — modelling the heart in 3D" loading="lazy" /></figure>
+        <figure class="case-fig case-hero natural"><img width="1400" height="788" data-src="assets/multi/humane-capital-01.jpg" alt="Humane Capital — the finished book cover" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="788" data-src="assets/multi/humane-capital-02.jpg" alt="Humane Capital — faceted green heart over a rising arrow" loading="lazy" /></figure>
+        <figure class="case-fig natural"><img width="1400" height="788" data-src="assets/multi/humane-capital-03.jpg" alt="Humane Capital — modelling the heart in 3D" loading="lazy" /></figure>
         <a class="case-next" href="#/work/theo"><span class="lbl">NEXT WORK →</span><span class="ttl">Theo — Web Promo</span><span class="sub">MOTION · STORYBOARD</span></a>
       </section>
     </main>
