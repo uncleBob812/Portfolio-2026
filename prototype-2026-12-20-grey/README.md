@@ -4,7 +4,10 @@ Black-grey paper version of the Mr.Cubix portfolio: warm paper background,
 barely visible cold-grey code rain, graphite/black palette (Matrix green
 removed), arctic-station terminal details, IDE line numbers and the cube.
 Includes Elena's fixes: CV PDF next to the contact, early banking/WCAG
-signal in hero, softened TeamStorm wording.
+signal in hero, softened TeamStorm wording. Triad upgrade 20.12.2026:
+raw process artifacts in TeamStorm (labelled reconstruction), short
+Banco BPM block, outcome lines on Selected Work, Behance sticker
+removed from the TeamStorm cover (Behance stays a small footer link).
 
 Published through the GitHub MCP connector, which cannot write binary
 files. `assets/cube.glb`, the CV PDF and the 32 case images therefore

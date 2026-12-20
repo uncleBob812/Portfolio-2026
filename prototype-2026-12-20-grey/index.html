@@ -448,6 +448,44 @@
       .proof b{color:var(--ink)}
       @media(max-width:720px){.rat-grid,.kpi{grid-template-columns:1fr}.rat-grid article{border-right:0!important}.kpi div{border-right:0;border-bottom:1px solid var(--line)}.wire{grid-template-columns:1fr 1fr}}
 
+
+      /* triad upgrade: outcome rows, Banco BPM block, raw process layer */
+      .work-row .outcome{display:block;margin-top:9px;font-family:var(--mono,monospace);
+        font-size:11.5px;font-weight:700;letter-spacing:.05em;line-height:1.65;color:var(--accent)}
+      .bpm{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin:20px 0 16px}
+      .bpm div{padding:18px 20px;border-right:1px solid var(--line)}
+      .bpm div:last-child{border-right:0}
+      .bpm b{display:block;font-family:var(--mono,monospace);font-size:12px;letter-spacing:.14em;color:var(--ink);margin-bottom:8px}
+      .bpm span{color:var(--muted);font-size:13.5px;line-height:1.6;display:block}
+      .proc{margin-top:56px;border:1px solid var(--line);background:rgba(255,255,255,.45)}
+      .proc>h2{margin:0;padding:20px 24px;border-bottom:1px solid var(--line);font-family:var(--mono,monospace);font-size:12px;letter-spacing:.14em;color:var(--accent);font-weight:700}
+      .proc-note{margin:0;padding:14px 24px;color:var(--faint);font-size:11.5px;line-height:1.6;border-bottom:1px solid var(--line)}
+      .proc-grid{display:grid;grid-template-columns:1fr 1fr}
+      .proc-grid article{padding:24px;border-bottom:1px solid var(--line)}
+      .proc-grid article:nth-child(odd){border-right:1px solid var(--line)}
+      .proc-grid article:nth-last-child(-n+2){border-bottom:0}
+      .proc-grid h3{margin:0 0 14px;font-size:15px;color:var(--ink)}
+      .proc-grid h3 span{color:var(--accent);font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;display:block;margin-bottom:6px}
+      .flow{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch;font-family:var(--mono,monospace);font-size:11px;line-height:1.6;color:var(--muted)}
+      .flow div{border:1px dashed rgba(43,46,51,.45);padding:10px 12px;flex:1 1 100px}
+      .flow b{color:var(--accent);display:block;margin-bottom:4px}
+      .flow i{align-self:center;font-style:normal;color:var(--faint)}
+      .sketch{border:1px dashed rgba(43,46,51,.45);padding:12px;font-family:var(--mono,monospace);font-size:11px;color:var(--muted)}
+      .sketch div{border:1px solid rgba(43,46,51,.3);padding:8px 10px;margin-bottom:8px;line-height:1.6}
+      .sketch div:last-child{margin-bottom:0}
+      .sketch .sk-hero{min-height:52px}
+      .sketch .sk-cols{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;border:0;padding:0}
+      .sketch .sk-cols span{border:1px solid rgba(43,46,51,.3);padding:8px 10px}
+      .ba{display:grid;grid-template-columns:1fr 1fr;gap:14px;font-size:13.5px;line-height:1.65;color:var(--muted)}
+      .ba b{font-family:var(--mono,monospace);font-size:11px;letter-spacing:.12em;color:var(--accent);display:block;margin-bottom:6px}
+      .ba ul{margin:0;padding-left:16px}
+      .notes{margin:0;padding:0;list-style:none;font-family:var(--mono,monospace);font-size:11.5px;line-height:1.9;color:var(--muted)}
+      .notes b{color:var(--accent);font-weight:700}
+      @media(max-width:720px){.bpm,.proc-grid{grid-template-columns:1fr}
+        .bpm div{border-right:0;border-bottom:1px solid var(--line)}
+        .bpm div:last-child{border-bottom:0}
+        .proc-grid article{border-right:0!important;border-bottom:1px solid var(--line)}
+        .proc-grid article:last-child{border-bottom:0}}
       .case-fig{margin:64px 0 0}
       body.js-anim .case-fig{opacity:0;transform:translateY(26px);transition:opacity .3s cubic-bezier(.22,1,.36,1),transform .3s cubic-bezier(.22,1,.36,1)}
       body.js-anim .case-fig.in{opacity:1;transform:none}
@@ -726,32 +764,32 @@
         <div id="workList">
           <a class="work-row" data-cat="product" href="#/case/teamstorm">
             <span class="idx">/01</span>
-            <h3>TeamStorm<small>SaaS work management — Lead UI/UX Designer, 2025 · open case</small></h3>
+            <h3>TeamStorm<small>SaaS work management — Lead UI/UX Designer, 2025 · open case</small><span class="outcome">OUTCOME — LEAD UI/UX, 8 WKS · TARGET +25–40% DEMO-REQUEST CONVERSION (PILOT TARGET, NOT AUDIT)</span></h3>
             <span class="tag">PRODUCT</span><span class="go">↗</span>
           </a>
           <a class="work-row" data-cat="product" href="#/case/wandra">
             <span class="idx">/02</span>
-            <h3>Wandra<small>Digital-nomad platform — UX/UI consultant &amp; marketing, 2024 · open case</small></h3>
+            <h3>Wandra<small>Digital-nomad platform — UX/UI consultant &amp; marketing, 2024 · open case</small><span class="outcome">OUTCOME — UX/UI + MARKETING, 1 YR · 100+ VISA GUIDES / 50+ COUNTRIES AT LAUNCH · TARGET +20–35% GUIDE → ACCOUNT</span></h3>
             <span class="tag">PRODUCT</span><span class="go">↗</span>
           </a>
           <article class="work-row" data-cat="product">
             <span class="idx">/03</span>
-            <h3>Banking dashboards<small>Data-heavy interfaces for banks and fintech teams</small></h3>
+            <h3>Banking dashboards<small>Data-heavy interfaces for banks and fintech teams</small><span class="outcome">OUTCOME — UX LEAD, BANCO BPM · GOVERNANCE · WCAG AA · DESIGNOPS</span></h3>
             <span class="tag">PRODUCT</span><span class="go">↗</span>
           </article>
           <article class="work-row" data-cat="systems">
             <span class="idx">/04</span>
-            <h3>Design system governance<small>DesignOps, component governance, WCAG accessibility</small></h3>
+            <h3>Design system governance<small>DesignOps, component governance, WCAG accessibility</small><span class="outcome">OUTCOME — COMPONENT GOVERNANCE ACROSS INTERNAL + EXTERNAL TEAMS</span></h3>
             <span class="tag">SYSTEMS</span><span class="go">↗</span>
           </article>
           <article class="work-row" data-cat="ai">
             <span class="idx">/05</span>
-            <h3>AI concierge<small>Assistants and concierges for trading and banking</small></h3>
+            <h3>AI concierge<small>Assistants and concierges for trading and banking</small><span class="outcome">OUTCOME — AI ASSISTANTS FOR TRADING + BANKING FLOWS</span></h3>
             <span class="tag">AI</span><span class="go">↗</span>
           </article>
           <article class="work-row" data-cat="ai">
             <span class="idx">/06</span>
-            <h3>Intent-driven search<small>AI search UX, Make / n8n and agent automation</small></h3>
+            <h3>Intent-driven search<small>AI search UX, Make / n8n and agent automation</small><span class="outcome">OUTCOME — INTENT-DRIVEN SEARCH UX · MAKE / N8N AGENT AUTOMATION</span></h3>
             <span class="tag">AI</span><span class="go">↗</span>
           </article>
         </div>
@@ -780,6 +818,14 @@
           <p class="eyebrow">&gt; FOR BANKING &amp; FINTECH TEAMS</p>
           <h2>Product depth, not only polish.</h2>
           <p><b>UX Lead at Banco BPM</b> — design-system governance, WCAG accessibility and DesignOps across internal and external teams. The same discipline runs through the cases below: business problem first, wireframe logic before visual polish, measurable outcome at the end.</p>
+          <p class="eyebrow">&gt; CURRENT ROLE — BANCO BPM, MILAN</p>
+          <div class="bpm">
+            <div><b>GOVERNANCE</b><span>Design-system rules, component ownership and review gates — one library, no local forks.</span></div>
+            <div><b>WCAG AA</b><span>Accessibility as acceptance criteria in every release, not an afterthought audit.</span></div>
+            <div><b>DESIGNOPS</b><span>Internal and external teams on one process: shared library, shared critique, shared definition of done.</span></div>
+            <div><b>DATA + AI</b><span>Dashboards and data-heavy interfaces, AI concierges and intent-driven search for banking flows.</span></div>
+          </div>
+          <p>Regulated environment: conservative stakeholders, compliance constraints, legacy systems — design decisions documented and defensible in review. No client-confidential material on this page; the reasoning I can walk through on a call.</p>
           <p>Dashboards and data-heavy interfaces, AI concierges for trading and banking, intent-driven search. <a href="mailto:mr.cubixxx@gmail.com">mr.cubixxx@gmail.com</a> · <a href="https://www.linkedin.com/in/vladimir-nesterov" target="_blank" rel="noopener">LinkedIn ↗</a></p>
         </div>
       </section>
@@ -831,6 +877,46 @@
           </div>
           <p class="kpi-note">KPI ranges are design targets agreed for the pilot funnel, shown as ranges rather than audited results — final pilot analytics are not public. Happy to walk through the reasoning and the wireframes on a call.</p>
         </div>
+
+        <div class="proc">
+          <h2>&gt; PROCESS ARTIFACTS — RAW LAYER</h2>
+          <p class="proc-note">Process reconstruction: wireframe logic and working notes from the 8-week engagement, redrawn as diagrams for this page — not client screenshots and not a whiteboard photo. The polished case screens follow below.</p>
+          <div class="proc-grid">
+            <article><h3><span>FLOW</span>Buyer decision path</h3>
+              <div class="flow">
+                <div><b>LAND</b>one promise, first screen</div><i>→</i>
+                <div><b>FIT CHECK</b>on-premise? roles? workflows?</div><i>→</i>
+                <div><b>PROOF</b>integrations · legacy · security</div><i>→</i>
+                <div><b>DEMO</b>qualified lead, not a form</div>
+              </div>
+              <p class="proc-note" style="border:0;padding:12px 0 0">Stall point from stakeholder interviews: evaluation died before the demo, at the fit check. The redesign moves fit answers above the feature grid.</p>
+            </article>
+            <article><h3><span>WIREFRAME</span>Landing skeleton, before visual design</h3>
+              <div class="sketch" aria-label="Wireframe skeleton: navigation, hero promise, trust strip, three feature columns, demo call to action">
+                <div>NAV — product · solutions · company · [request demo]</div>
+                <div class="sk-hero">HERO — one promise + product screen + demo CTA</div>
+                <div>TRUST STRIP — on-premise · roles · integrations</div>
+                <div class="sk-cols"><span>AGILE</span><span>REPORTS</span><span>WORKFLOWS</span></div>
+                <div>DEMO — qualified-lead form, short</div>
+              </div>
+            </article>
+            <article><h3><span>BEFORE → AFTER</span>Page logic, not decoration</h3>
+              <div class="ba">
+                <div><b>BEFORE</b><ul><li>Feature catalogue first</li><li>Trust signals at the bottom</li><li>Flexibility read as complexity</li></ul></div>
+                <div><b>AFTER</b><ul><li>Promise + fit check first</li><li>Legacy and security above features</li><li>Every claim paired with a screen</li></ul></div>
+              </div>
+            </article>
+            <article><h3><span>WORKING NOTES</span>Eight weeks, one design lead</h3>
+              <ul class="notes">
+                <li><b>WK 1–2</b> research — flexibility = risk signal for enterprise buyers</li>
+                <li><b>WK 3</b> wireframe — decision path over feature catalogue</li>
+                <li><b>WK 4–6</b> visual system — Montserrat, Storm Blue, WCAG AA text</li>
+                <li><b>WK 7–8</b> prototype — product, marketing, sales on one story</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+
 
 
         <figure class="case-fig">
