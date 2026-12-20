@@ -85,7 +85,7 @@
         position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
         object-position:100% 50%;pointer-events:none;
         -webkit-user-select:none;user-select:none;
-        opacity:1;transition:opacity .3s cubic-bezier(.22,1,.36,1);filter:invert(1) grayscale(1) sepia(.18) contrast(.92) brightness(1.08);opacity:.45;
+        opacity:1;transition:opacity .3s cubic-bezier(.22,1,.36,1);filter:invert(1) grayscale(1) sepia(.3) contrast(.82) brightness(1.18);opacity:.5;
       }
       .sticky.gl-live .poster{opacity:0}
       #gl{position:absolute;inset:0;pointer-events:none}
@@ -1176,30 +1176,36 @@
           } catch (e) { renderer = null; return; }
           renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 1.75));
           if ("outputColorSpace" in renderer && THREE.SRGBColorSpace) renderer.outputColorSpace = THREE.SRGBColorSpace;
-          /* Neutral tone mapping keeps the black face deep instead of
-             ACES washing it into a grey gradient */
-          renderer.toneMapping = THREE.NeutralToneMapping || THREE.ACESFilmicToneMapping;
-          renderer.toneMappingExposure = 1.18;
+          /* ACES like the original light rig Vladimir liked for its
+             airy brightness; the warmth comes from the lights below,
+             not from tone mapping */
+          renderer.toneMapping = THREE.ACESFilmicToneMapping;
+          renderer.toneMappingExposure = 1.38;
           glWrap.appendChild(renderer.domElement);
 
           scene = new THREE.Scene();
+          /* soft studio environment at the original level: this is
+             what gave the black face its airy light gradient;
+             warmth is carried by the rig below */
+          if (THREE.RoomEnvironment && THREE.PMREMGenerator) {
+            var pmrem = new THREE.PMREMGenerator(renderer);
+            scene.environment = pmrem.fromScene(new THREE.RoomEnvironment(), 0.04).texture;
+            if ("environmentIntensity" in scene) scene.environmentIntensity = 0.7;
+          }
           camera = new THREE.PerspectiveCamera(FOV, 1, 0.1, 60);
           camera.position.set(0, 0.35, CAM_Z);
           camera.lookAt(0, 0, 0);
 
-          /* Warm paper rig to match the #f4f1ea background. No
-             RoomEnvironment and no cool fill/rim: the old blue-grey
-             lights (0xe8eaec / 0xd7dade) made the white faces read
-             blue-white and alien on warm paper. Hemisphere sky is
-             paper, ground is warm grey; key is warm, fill is paper.
-             Brightness lifted to the midpoint after Vladimir found
-             the first warm rig too dark: stronger hemisphere and
-             front fill so side faces read warm paper and the black
-             face keeps volume instead of a black hole. */
-          scene.add(new THREE.HemisphereLight(0xfaf5ea, 0xb8ab97, 1.0));
-          var key = new THREE.DirectionalLight(0xfff6e8, 1.6); key.position.set(4.5, 7, 2.5); scene.add(key);
-          var fill = new THREE.DirectionalLight(0xf7f0e2, 0.55); fill.position.set(-5, 1, 4); scene.add(fill);
-          var rim = new THREE.PointLight(0xfff0dd, 0.55, 22); rim.position.set(-3.4, -1, -2.5); scene.add(rim);
+          /* Warm paper rig at the brightness of the original
+             (blue-tinted) version Vladimir liked, recoloured to the
+             #f4f1ea theme: high diffuse ambient/hemisphere so white
+             faces nearly merge with the paper, warm key/fill/rim,
+             no cool light and no RoomEnvironment. */
+          scene.add(new THREE.AmbientLight(0xfff4e0, 0.55));
+          scene.add(new THREE.HemisphereLight(0xfff8ec, 0xd8cbb4, 1.35));
+          var key = new THREE.DirectionalLight(0xfff2dd, 1.9); key.position.set(4.5, 7, 2.5); scene.add(key);
+          var fill = new THREE.DirectionalLight(0xf7ecd8, 0.9); fill.position.set(-5, 1, 4); scene.add(fill);
+          var rim = new THREE.PointLight(0xffe9c8, 6, 0, 2); rim.position.set(-0.5, -2.6, 3.6); scene.add(rim);
 
           pivot = new THREE.Group();
           pivot.rotation.order = "XYZ";
@@ -1216,23 +1222,25 @@
               if (!o.isMesh || !o.material) return;
               var mats = Array.isArray(o.material) ? o.material : [o.material];
               mats.forEach(function(m){
-                /* fully matte, warm paper tint: the GLB ships white
-                   sheen + anisotropy, which washed the black face into
-                   a grey gradient; zero them so black stays #17181a-deep
-                   and white faces read warm paper, not blue-white */
+                /* matte warm paper: the airy gradient on the black
+                   face in the original came from the GLB sheen lit
+                   by diffuse light — keep that, but tint it warm
+                   cream instead of white/blue; anisotropy off so
+                   there is no glossy streak */
                 m.metalness = 0;
-                m.roughness = 1.0;
-                if (m.color) m.color.set(0xfffaf0);
-                if ("envMapIntensity" in m) m.envMapIntensity = 0;
-                if ("specularIntensity" in m) m.specularIntensity = 0;
-                if ("sheen" in m) m.sheen = 0;
-                if (m.sheenColor) m.sheenColor.set(0x000000);
-                if ("anisotropy" in m) m.anisotropy = 0;
+                m.roughness = 0.94;
+                if (m.color) m.color.set(0xfffaf2);
+                if ("envMapIntensity" in m) m.envMapIntensity = 0.45;
+                if ("specularIntensity" in m) m.specularIntensity = 0.12;
+                if (m.specularColor) m.specularColor.set(0xffe9c8);
+                if ("sheen" in m) m.sheen = 1.0;
+                if (m.sheenColor) m.sheenColor.set(0xf7ecd9);
+                if ("sheenRoughness" in m) m.sheenRoughness = 0.5;
+                if ("anisotropy" in m) m.anisotropy = 0.6;
                 if ("clearcoat" in m) m.clearcoat = 0;
-                /* slight warm shadow lift: black albedo ignores
-                   light, so a whisper of warm emissive keeps the
-                   face deep but not a black hole */
-                if (m.emissive) { m.emissive.set(0x54504a); m.emissiveIntensity = 0.48; }
+                /* whisper of warm emissive so the black face keeps
+                   the light gradient instead of a flat hole */
+                if (m.emissive) { m.emissive.set(0x59554e); m.emissiveIntensity = 0.26; }
                 m.needsUpdate = true;
               });
             });
