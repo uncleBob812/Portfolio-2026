@@ -280,6 +280,37 @@
       }
       .work-row .go{font-size:22px;color:var(--faint);text-align:right;transition:transform .2s cubic-bezier(.22,1,.36,1),color .2s cubic-bezier(.22,1,.36,1)}      .work-row.hide{display:none}
 
+
+      /* skills cube: four faces, paper instrument style */
+      .skill-faces{display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);margin-bottom:18px}
+      .skill-faces button{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.14em;
+        background:transparent;color:var(--muted);border:0;border-right:1px solid var(--line);
+        padding:16px 10px;min-height:48px;cursor:pointer;text-align:center;
+        transition:background-color .2s cubic-bezier(.22,1,.36,1),color .2s cubic-bezier(.22,1,.36,1)}
+      .skill-faces button:last-child{border-right:0}
+      .skill-faces button.on{background:var(--ink);color:#f7f5ef;font-weight:700}
+      .skill-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+      .skill-card{text-align:left;font:inherit;color:var(--ink);background:transparent;
+        border:1px solid var(--line);border-left:3px solid var(--line);padding:26px 26px 24px;cursor:pointer;
+        transition:border-color .2s cubic-bezier(.22,1,.36,1),background-color .2s cubic-bezier(.22,1,.36,1)}
+      .skill-card.on{border-color:var(--ink);border-left-color:var(--ink);background:var(--panel)}
+      .skill-card .sk-no{font-family:"JetBrains Mono",monospace;font-size:11px;letter-spacing:.2em;color:var(--faint)}
+      .skill-card.on .sk-no{color:var(--ink);font-weight:700}
+      .skill-card h3{margin:10px 0 12px;font-size:clamp(22px,2.6vw,30px);font-weight:800;letter-spacing:-.02em;line-height:1.05}
+      .skill-card .sk-list{margin:0;font-size:15px;line-height:1.65;color:var(--muted);font-weight:500}
+      .skill-card .sk-tools{display:none;margin-top:18px;padding-top:16px;border-top:1px dashed rgba(23,24,26,.34);
+        font-family:"JetBrains Mono",monospace;font-size:12px;line-height:1.7;letter-spacing:.04em;color:var(--ink)}
+      .skill-card.on .sk-tools{display:block}
+      .skill-card .sk-tools b{letter-spacing:.16em;font-size:11px}
+      @media (max-width:760px){
+        .skill-grid{grid-template-columns:1fr}
+        .skill-faces{grid-template-columns:1fr 1fr}
+        .skill-faces button{border-bottom:1px solid var(--line)}
+        .skill-faces button:nth-child(2n){border-right:0}
+        .skill-faces button:nth-child(n+3){border-bottom:0}
+        .skill-card{padding:22px 20px 20px}
+      }
+
       /* terminal */
       .term{border:1px solid var(--line);background:#eceae4;max-width:880px}
       .term-bar{
@@ -419,7 +450,7 @@
       /* ---------- internal case pages (#/case/wandra, #/case/teamstorm) ---------- */
       a.work-row{text-decoration:none}
       .mini-index a{color:var(--muted);text-decoration:none}      .case-view{display:none;padding:calc(var(--header) + 54px) 6vw 90px;max-width:1320px}
-      body.case-open .stage,body.case-open #work,body.case-open #multidisciplinary-teaser,body.case-open #about,body.case-open footer{display:none}
+      body.case-open .stage,body.case-open #skills,body.case-open #work,body.case-open #multidisciplinary-teaser,body.case-open #about,body.case-open footer{display:none}
       body.case-open .case-view.on{display:block}
       .case-back{
         font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;
@@ -611,6 +642,9 @@
         .case-next:hover .ttl{color:var(--accent)}
         .hero-contact a:hover{color:var(--accent);border-color:var(--accent)}
         .filters button.on:hover{color:#f7f5ef}
+        .skill-faces button:hover{color:var(--ink)}
+        .skill-faces button.on:hover{color:#f7f5ef}
+        .skill-card:hover{border-color:rgba(23,24,26,.45)}
       }
       @media (max-aspect-ratio:3/4){
         .beat-0 h1{font-size:min(12.5vw,6.6svh,58px)}
@@ -872,10 +906,50 @@
         </div>
       </section>
 
+
+      <!-- ===== skills: one cube, four crafts (2026) ===== -->
+      <section class="block" id="skills">
+        <div class="sec-tag" aria-hidden="true">SEC.01 / SKILLS<br/><span class="sec-tag-sub">CUBE — FOUR FACES</span></div>
+        <div class="sec-head"><span class="no">01 /</span><h2>One cube, four crafts.</h2></div>
+        <p class="sec-sub">Banking, fintech and AI products. UX lead, end to end: research, design, build, test.</p>
+        <div class="skill-faces" role="group" aria-label="Skill faces">
+          <button type="button" data-skill="product" class="on" aria-pressed="true">product / UX</button>
+          <button type="button" data-skill="ai" class="" aria-pressed="false">AI / agents</button>
+          <button type="button" data-skill="design" class="" aria-pressed="false">graphic design</button>
+          <button type="button" data-skill="motion" class="" aria-pressed="false">3D / motion / web</button>
+        </div>
+        <div class="skill-grid">
+          <button type="button" class="skill-card on" data-skill="product" aria-expanded="true">
+            <span class="sk-no">FACE 01 / 04</span>
+            <h3>Product &amp; UX Lead</h3>
+            <p class="sk-list">UX/UI for banking, fintech and crypto · dashboards and data interfaces · design systems and governance · WCAG 2.2 AA accessibility · intent-driven search · UX research and persona testing.</p>
+            <span class="sk-tools"><b>TOOLS</b><br/>Figma · design tokens · Synthers AI persona simulations</span>
+          </button>
+          <button type="button" class="skill-card" data-skill="ai" aria-expanded="false">
+            <span class="sk-no">FACE 02 / 04</span>
+            <h3>AI &amp; Automation</h3>
+            <p class="sk-list">AI assistants and concierges for trading and banks · AI-agent workflows · prompt and skill design for Claude Code, Codex, Hermes · rapid prototyping with AI.</p>
+            <span class="sk-tools"><b>TOOLS</b><br/>Make · n8n · Claude Code · Codex · Hermes · Krea · Seedream</span>
+          </button>
+          <button type="button" class="skill-card" data-skill="design" aria-expanded="false">
+            <span class="sk-no">FACE 03 / 04</span>
+            <h3>Art Direction &amp; Visual</h3>
+            <p class="sk-list">Art direction · brand and editorial design · logo · advertising · packaging · digital publishing · AI-native illustration systems.</p>
+            <span class="sk-tools"><b>TOOLS</b><br/>Photoshop · Illustrator · InDesign · Midjourney · Nano Banana</span>
+          </button>
+          <button type="button" class="skill-card" data-skill="motion" aria-expanded="false">
+            <span class="sk-no">FACE 04 / 04</span>
+            <h3>3D, Motion &amp; Web</h3>
+            <p class="sk-list">3D modelling, texturing, animation and rendering · motion graphics and video editing · web design and HTML/CSS layout · interactive prototypes.</p>
+            <span class="sk-tools"><b>TOOLS</b><br/>Cinema 4D · ZBrush · After Effects · Premiere · HTML/CSS · WordPress</span>
+          </button>
+        </div>
+      </section>
+
       <!-- ===== work ===== -->
       <section class="block" id="work">
-        <div class="sec-tag" aria-hidden="true">SEC.01 / INDEX<br/><span class="sec-tag-sub">GRID 12COL · WCAG AA</span></div>
-        <div class="sec-head"><span class="no">01 /</span><h2>Work, indexed.</h2></div>
+        <div class="sec-tag" aria-hidden="true">SEC.02 / INDEX<br/><span class="sec-tag-sub">GRID 12COL · WCAG AA</span></div>
+        <div class="sec-head"><span class="no">02 /</span><h2>Work, indexed.</h2></div>
         <p class="sec-sub">Seventeen years across crypto, fintech and banks — product design, design systems and AI automation. TeamStorm, Wandra, WowSpace, Grandi Aziende, Gagarin City, Software Cats, Time Square and Loopreel open in full; the rest on request. Multidisciplinary work on its own page, second plane.</p>
 
         <div class="stats">
@@ -939,8 +1013,8 @@
 
       <!-- ===== multidisciplinary: teaser only, grid on its own page ===== -->
       <section class="block" id="multidisciplinary-teaser">
-        <div class="sec-tag" aria-hidden="true">SEC.02 / MULTIDISCIPLINARY<br/><span class="sec-tag-sub">VISUAL — SECOND PLANE</span></div>
-        <div class="sec-head"><span class="no">02 /</span><h2>Multidisciplinary.</h2></div>
+        <div class="sec-tag" aria-hidden="true">SEC.03 / MULTIDISCIPLINARY<br/><span class="sec-tag-sub">VISUAL — SECOND PLANE</span></div>
+        <div class="sec-head"><span class="no">03 /</span><h2>Multidisciplinary.</h2></div>
         <p class="sec-sub">Branding, 3D, motion and advertising — the visual craft behind the product work above. It lives on its own page now, so the UX index stays the focus here.</p>
         <a class="multi-teaser-link" href="#/multidisciplinary">
           <span class="mt-cats">24 WORKS · BRANDING · 3D · MOTION · ADVERTISING · EDITORIAL</span>
@@ -950,8 +1024,8 @@
 
       <!-- ===== about ===== -->
       <section class="block" id="about">
-        <div class="sec-tag" aria-hidden="true">SEC.03 / TERMINAL<br/><span class="sec-tag-sub">LOG — WHOAMI</span></div>
-        <div class="sec-head"><span class="no">03 /</span><h2>About, in terminal.</h2></div>
+        <div class="sec-tag" aria-hidden="true">SEC.04 / TERMINAL<br/><span class="sec-tag-sub">LOG — WHOAMI</span></div>
+        <div class="sec-head"><span class="no">04 /</span><h2>About, in terminal.</h2></div>
         <p class="sec-sub">The short version, the way the cube would tell it.</p>
         <div class="term">
           <div class="term-bar"><i></i><i></i><i></i><span>vladimir@mr-cubix: ~/portfolio</span></div>
@@ -984,7 +1058,7 @@
       </section>
 
       <footer id="contact" style="position:relative">
-        <div class="sec-tag" aria-hidden="true">SEC.04 / CONTACT<br/><span class="sec-tag-sub">END OF FILE</span></div>
+        <div class="sec-tag" aria-hidden="true">SEC.05 / CONTACT<br/><span class="sec-tag-sub">END OF FILE</span></div>
         <p class="big">mr<b>=]</b>Cub(IQ)s</p>
         <div class="foot-links">
           <a class="chip chip-primary" href="mailto:mr.cubixxx@gmail.com">MR.CUBIXXX@GMAIL.COM ↗</a>
@@ -2861,10 +2935,12 @@
           beatTypers = beats.map(function(b){
             return makeTyper(b, ".eyebrow, h1, h2, p.lead, .mini-index div", ".hero-actions");
           });
+          var skillsSec = document.getElementById("skills");
           var workSec = document.getElementById("work");
           var archSec = document.getElementById("multidisciplinary-teaser");
           var aboutSec = document.getElementById("about");
           var footSec = document.getElementById("contact");
+          if (skillsSec) sectionTypers.push(makeTyper(skillsSec, ".sec-head h2, .sec-sub"));
           if (workSec) sectionTypers.push(makeTyper(workSec, ".sec-head h2, .sec-sub"));
           if (archSec) sectionTypers.push(makeTyper(archSec, ".sec-head h2, .sec-sub"));
           if (aboutSec) sectionTypers.push(makeTyper(aboutSec, ".sec-head h2, .sec-sub, .term-body .cmd, .term-body .out"));
@@ -2878,7 +2954,7 @@
                 io.unobserve(en.target);
               });
             }, { rootMargin: "0px 0px -12% 0px" });
-            [[workSec, sectionTypers[0]], [archSec, sectionTypers[1]], [aboutSec, sectionTypers[2]], [footSec, sectionTypers[3]]]
+            [[skillsSec, sectionTypers[0]], [workSec, sectionTypers[1]], [archSec, sectionTypers[2]], [aboutSec, sectionTypers[3]], [footSec, sectionTypers[4]]]
               .forEach(function(pair){
                 if (pair[0] && pair[1]){ pair[0]._typer = pair[1]; io.observe(pair[0]); }
               });
@@ -3173,6 +3249,24 @@
           }, { rootMargin: "800px 0px" });
           figs.forEach(function(f){ io.observe(f); });
         } else { figs.forEach(load); }
+      })();
+    </script>
+
+    <script>
+      /* skills cube: face strip and cards stay in sync, tools unfold */
+      (function(){
+        var btns = document.querySelectorAll("#skills [data-skill]");
+        function select(id){
+          Array.prototype.forEach.call(btns, function(b){
+            var on = b.getAttribute("data-skill") === id;
+            b.classList.toggle("on", on);
+            if (b.classList.contains("skill-card")) b.setAttribute("aria-expanded", on ? "true" : "false");
+            else b.setAttribute("aria-pressed", on ? "true" : "false");
+          });
+        }
+        Array.prototype.forEach.call(btns, function(b){
+          b.addEventListener("click", function(){ select(b.getAttribute("data-skill")); });
+        });
       })();
     </script>
   </body>
