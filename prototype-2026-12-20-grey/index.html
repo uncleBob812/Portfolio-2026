@@ -249,6 +249,33 @@
       .sec-head h2{margin:0;font-size:clamp(38px,5vw,64px);font-weight:900;letter-spacing:-.03em;line-height:1}
       .sec-sub{color:var(--muted);font-size:16px;line-height:1.6;max-width:58ch;margin:0 0 44px;font-weight:500}
 
+      /* finance strip: selected banking/fintech/crypto cases (2026-12-25,
+         local build, not published). Compact, no section number. */
+      section.block.finance-strip{padding:54px 6vw 58px}
+      .finance-strip .fs-head{
+        font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;
+        letter-spacing:.2em;color:var(--ink);margin:0 0 22px;
+      }
+      .fs-list{display:grid;grid-template-columns:repeat(3,1fr);border:1px solid var(--line)}
+      .fs-list a{
+        display:flex;align-items:center;gap:14px;min-height:56px;
+        padding:16px 18px;text-decoration:none;color:var(--muted);
+        border-right:1px solid var(--line);
+        font-family:"JetBrains Mono",monospace;font-size:12px;letter-spacing:.06em;
+        line-height:1.55;transition:color .2s cubic-bezier(.22,1,.36,1),background .2s cubic-bezier(.22,1,.36,1);
+      }
+      .fs-list a:last-child{border-right:0}
+      .fs-list a:hover,.fs-list a:focus-visible{color:var(--ink);background:var(--panel)}
+      .fs-list .fs-idx{color:var(--faint);flex:none}
+      .fs-list .fs-go{margin-left:auto;color:var(--faint);flex:none}
+      .fs-list a:hover .fs-go{color:var(--ink)}
+      @media (max-width:760px){
+        section.block.finance-strip{padding:40px 20px 44px}
+        .fs-list{grid-template-columns:1fr}
+        .fs-list a{border-right:0;border-bottom:1px solid var(--line);padding:14px 14px}
+        .fs-list a:last-child{border-bottom:0}
+      }
+
       .stats{
         display:grid;grid-template-columns:repeat(4,1fr);border:1px solid var(--line);
         margin-bottom:70px;
@@ -450,7 +477,7 @@
       /* ---------- internal case pages (#/case/wandra, #/case/teamstorm) ---------- */
       a.work-row{text-decoration:none}
       .mini-index a{color:var(--muted);text-decoration:none}      .case-view{display:none;padding:calc(var(--header) + 54px) 6vw 90px;max-width:1320px}
-      body.case-open .stage,body.case-open #skills,body.case-open #work,body.case-open #multidisciplinary-teaser,body.case-open #about,body.case-open footer{display:none}
+      body.case-open .stage,body.case-open #skills,body.case-open #finance-strip,body.case-open #work,body.case-open #multidisciplinary-teaser,body.case-open #about,body.case-open footer{display:none}
       body.case-open .case-view.on{display:block}
       .case-back{
         font-family:"JetBrains Mono",monospace;font-size:11px;font-weight:700;letter-spacing:.16em;
@@ -947,6 +974,17 @@
             <span class="sk-tools"><b>TOOLS</b><br/>Cinema 4D · ZBrush · After Effects · Premiere · HTML/CSS · WordPress</span>
           </button>
         </div>
+      </section>
+
+      <!-- ===== finance strip: selected banking / fintech / crypto cases ===== -->
+      <section class="block finance-strip" id="finance-strip" aria-label="Selected banking, fintech and crypto cases">
+        <div class="sec-tag" aria-hidden="true">SELECTED / FINANCE<br/><span class="sec-tag-sub">03 CASES — OPEN</span></div>
+        <p class="fs-head">&gt; BANKING · FINTECH · CRYPTO — SELECTED CASES</p>
+        <nav class="fs-list" aria-label="Banking, fintech and crypto cases">
+          <a href="#/case/agos"><span class="fs-idx">/09</span><span>AGOS LOANS — BANKING APP</span><span class="fs-go" aria-hidden="true">↗</span></a>
+          <a href="#/case/vetrina"><span class="fs-idx">/10</span><span>LA VETRINA — BANKING APP</span><span class="fs-go" aria-hidden="true">↗</span></a>
+          <a href="#/case/glinda"><span class="fs-idx">/11</span><span>GLINDA PAY — CRYPTO WALLET &amp; CARD</span><span class="fs-go" aria-hidden="true">↗</span></a>
+        </nav>
       </section>
 
       <!-- ===== work ===== -->
